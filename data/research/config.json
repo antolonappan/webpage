@@ -29,6 +29,9 @@
     "defaultFigureLimit": 3,
     "papers": [
         {
+            "arxivId": "2609.09149"
+        },
+        {
             "arxivId": "2606.19337",
             "venue": "PRD",
             "date": "June 2026",
