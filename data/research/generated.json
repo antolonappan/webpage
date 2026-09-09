@@ -1,5 +1,5 @@
 {
-    "generatedAt": "2026-09-09T10:38:05.878Z",
+    "generatedAt": "2026-09-09T10:43:09.420Z",
     "papers": [
         {
             "arxivId": "2609.09149",
@@ -19,7 +19,20 @@
             "arxivUrl": "https://arxiv.org/abs/2609.09149v1",
             "pdfUrl": "https://arxiv.org/pdf/2609.09149v1",
             "htmlUrl": "https://arxiv.org/html/2609.09149v1",
-            "figures": [],
+            "figures": [
+                {
+                    "src": "/assets/research/2609.09149/figure-1.svg",
+                    "sourceUrl": "https://arxiv.org/html/2609.09149v1/pairwise_angles.svg",
+                    "caption": "Figure 1: Pairwise differential polarization angles for the 28 Planck detector-set pair. Blue circles show the foreground-assisted MK likelihood, while orange squares show the birefringence-blind relative estimator. The orange error bars represent uncertainties on the directly estimated pairwise differences $\\Delta\\alpha_{ij}=\\alpha_{i}-\\alpha_{j}$ , whereas the blue error bars represent the $1\\sigma$ likelihood uncertainties of the individual map angles $\\alpha_{i}$ from the MK analysis. The common rotation $\\beta$ is absent from both reconstructions.",
+                    "alt": "Paper figure"
+                },
+                {
+                    "src": "/assets/research/2609.09149/figure-2.svg",
+                    "sourceUrl": "https://arxiv.org/html/2609.09149v1/fig_gauge_reconstruction.svg",
+                    "caption": "Figure 2: Gauge-fixed differential calibration in two independent gauges: $\\alpha_{143A}=0$ (left) and $\\alpha_{217B}=0$ (right). Squares show the relative-estimator network solution and circles the MK angles after removal of their common mode. The displayed zero point changes with gauge, whereas angle differences and the network consistency statistic do not.The error bars here are uncertainties on the reconstructed map angles after the correlated pairwise measurements have been combined, whereas Figure 1 shows uncertainties for individual map-pair estimates.",
+                    "alt": "Paper figure"
+                }
+            ],
             "venue": ""
         },
         {
@@ -42,7 +55,26 @@
             "arxivUrl": "https://arxiv.org/abs/2606.19337v1",
             "pdfUrl": "https://arxiv.org/pdf/2606.19337v1",
             "htmlUrl": "https://arxiv.org/html/2606.19337v1",
-            "figures": [],
+            "figures": [
+                {
+                    "src": "/assets/research/2606.19337/figure-1.svg",
+                    "sourceUrl": "https://arxiv.org/html/2606.19337v1/GmuP_Constraint_Plot.svg",
+                    "caption": "Figure 1: Two-dimensional constraints on the cosmic-string parameters $(P,G\\mu)$ from the ACT DR6 ( $2\\sigma$ upper limit, red dashed line) and joint ACT DR6 + Planck 2013 (blue solid line) curl-mode lensing bandpowers; the shaded region is excluded at $2\\sigma$ by the joint constraint. The black dashed line shows the small- $P$ disfavoured region from the GKS-induced temperature angular power spectrum [ 52 ] .",
+                    "alt": "Paper figure"
+                },
+                {
+                    "src": "/assets/research/2606.19337/figure-2.svg",
+                    "sourceUrl": "https://arxiv.org/html/2606.19337v1/Gmu_Constraint_Plot.svg",
+                    "caption": "Figure 2: Marginalised one-dimensional posterior $p(G\\mu)$ at fixed $P=1$ , obtained from the ACT DR6 curl-mode bandpowers (red) and from the joint ACT DR6 + Planck 2013 likelihood (blue). The dashed vertical lines indicate the corresponding $2\\sigma$ upper bounds, $G\\mu\\leq 5.0\\times 10^{-5}$ (ACT) and $G\\mu\\leq 4.3\\times 10^{-5}$ (ACT + Planck 2013).",
+                    "alt": "Paper figure"
+                },
+                {
+                    "src": "/assets/research/2606.19337/figure-3.svg",
+                    "sourceUrl": "https://arxiv.org/html/2606.19337v1/GmuP_Cl.svg",
+                    "caption": "Figure 3: ACT DR6 minimum-variance curl-mode bandpowers (red points) and Planck 2013 curl-mode bandpowers (blue points) compared with the theoretical curl-mode angular power spectrum $C_{L}^{\\Omega\\Omega}$ predicted for cosmic strings with $G\\mu=5\\times 10^{-5}$ and $P=1$ (solid line), close to the $2\\sigma$ upper bound from the ACT-only analysis (Figure 2 ). The bandpowers are plotted with the scaling $L^{1/2}L^{2}(L+1)^{2}C_{L}^{\\Omega\\Omega}/(2\\pi)$ following the convention of [ 38 ] .",
+                    "alt": "Paper figure"
+                }
+            ],
             "venue": "PRD"
         },
         {
@@ -63,7 +95,26 @@
             "arxivUrl": "https://arxiv.org/abs/2504.13154v3",
             "pdfUrl": "https://arxiv.org/pdf/2504.13154v3",
             "htmlUrl": "https://arxiv.org/html/2504.13154v3",
-            "figures": [],
+            "figures": [
+                {
+                    "src": "/assets/research/2504.13154/figure-1.svg",
+                    "sourceUrl": "https://arxiv.org/html/2504.13154v3/bb_th_data.svg",
+                    "caption": "Figure 1: Theoretical B-mode spectra are shown for tensor modes with $r=0.02$ (blue), lensing with $A_{\\mathrm{lens}}=1$ (orange), anisotropic birefringence with $A_{\\mathrm{CB}}=1\\times 10^{-4}$ (green) and isotropic rotation with $\\alpha=0.60^{\\circ}$ (red). Overlaid error bars are the measurements from BICEP (purple), POLARBEAR (brown), SPTpol (pink), and ACT (grey).",
+                    "alt": "Paper figure"
+                },
+                {
+                    "src": "/assets/research/2504.13154/figure-2.svg",
+                    "sourceUrl": "https://arxiv.org/html/2504.13154v3/acb.svg",
+                    "caption": "Figure 2: Posterior probability distributions for the amplitude $A_{\\mathrm{CB}}$ of anisotropic cosmic birefringence, sampled from different dataset combinations (SPTpol, ACT, POLARBEAR, and BICEP).",
+                    "alt": "Paper figure"
+                },
+                {
+                    "src": "/assets/research/2504.13154/figure-3.svg",
+                    "sourceUrl": "https://arxiv.org/html/2504.13154v3/acb_cmpr.svg",
+                    "caption": "Figure 3: Corner plot showing the marginalized and joint posterior distributions for the anisotropic cosmic birefringence amplitude $A_{\\rm CB}$ and the isotropic rotation angle $\\alpha$ from the combined dataset. The blue curve represents the marginalized constraint on $A_{\\rm CB}$ alone, yielding a best-fit of $4.6^{+3.5}_{-3.8}\\times 10^{-5}$ . The green curve shows the marginalized constraint on $\\alpha$ alone, centered at $0.58^{+0.19}_{-0.35}$ degrees. The red contours correspond to the joint fit, $\\theta(A_{\\rm CB},\\alpha)$ , where parameter degeneracy broadens the posteriors and weakens the constraint. From this joint fit, we find no statistically significant detection of $A_{\\rm CB}$ , and report a 95% confidence level upper limit of $A_{\\rm CB}<1.0\\times 10^{-4}$ . The shaded region represents the 68% confidence interval.",
+                    "alt": "Paper figure"
+                }
+            ],
             "venue": "PRD"
         },
         {
@@ -82,7 +133,26 @@
             "arxivUrl": "https://arxiv.org/abs/2503.04708v2",
             "pdfUrl": "https://arxiv.org/pdf/2503.04708v2",
             "htmlUrl": "https://arxiv.org/html/2503.04708v2",
-            "figures": [],
+            "figures": [
+                {
+                    "src": "/assets/research/2503.04708/figure-1.svg",
+                    "sourceUrl": "https://arxiv.org/html/2503.04708v2/recon.svg",
+                    "caption": "Figure 1 : Left : Binned reconstructed lensing potential power spectrum cross-correlated with the input $\\phi_{LM}$ . Right : Binned power spectrum of the reconstructed anisotropic birefringence angle cross-correlated with the input $\\alpha_{LM}$ . In both panels, the blue points with error bars represent the binned reconstructed spectra, and the grey solid line indicates the input signal. The error bars denote the standard deviation from 100 simulations. In the left panel, the solid colored lines show the $N^{\\phi}_{(0)}$ bias and the dashed colored lines depict the iterative $N^{\\phi}_{(0)}$ bias, with red, brown, and pink corresponding to noise levels of 6, 2, and 1 $\\mu$ K-arcmin, respectively. In the right panel, the solid pink line denotes the $N^{\\alpha}_{(0)}$ bias for the 1 $\\mu$ K-arcmin case.",
+                    "alt": "Paper figure"
+                },
+                {
+                    "src": "/assets/research/2503.04708/figure-2.svg",
+                    "sourceUrl": "https://arxiv.org/html/2503.04708v2/delensed_eb.svg",
+                    "caption": "Figure 3 : Binned $EB$ power spectrum at low $\\ell$ . The blue error bars represent the lensed spectrum, while the pink error bars correspond to the delensed spectrum with S1 strategy. The error bars are computed using 100 realizations.",
+                    "alt": "Paper figure"
+                },
+                {
+                    "src": "/assets/research/2503.04708/figure-3.svg",
+                    "sourceUrl": "https://arxiv.org/html/2503.04708v2/dist_compare.svg",
+                    "caption": "Figure 4 : Best-fit values of $\\beta$ with corresponding 1 $\\sigma$ error bars for simulation sets at various noise levels. For the 6 $\\mu$ K-arcmin case, we show both the lensed and quadratic-estimator delensed results. For the lower noise levels (2 and 1 $\\mu$ K-arcmin), in addition to quadratic estimator delensing, we also present constraints from iterative delensing using a Gaussian iterative $N^{\\phi}_{(0)}$ approach. Blue error bars denote the lensed case, green error bars correspond to quadratic estimator delensed constraints, and red error bars indicate iterative $N^{\\phi}_{(0)}$ based constraints. The true value is marked by the dashed grey line. Sensitivity improvements from delensing are annotated above the dashed line, while percentage improvements comparing lensed and iterative delensing results are shown below it.",
+                    "alt": "Paper figure"
+                }
+            ],
             "venue": "JCAP"
         },
         {
@@ -101,16 +171,22 @@
             "htmlUrl": "https://arxiv.org/html/2507.22618v2",
             "figures": [
                 {
-                    "src": "/assets/research/2507.22618/figure-1.png",
-                    "sourceUrl": "https://arxiv.org/html/2507.22618v2/input_lensing_map.png",
-                    "caption": "Figure 10 : Example of one of the 400 simple-foregrounds simulations of the lensing-deflection map, $\\hat{\\alpha}_{LM}^{\\mathrm{MV,WF}}=\\sqrt{L(L+1)}\\hat{\\phi}_{LM}^{\\mathrm{MV,WF}}$ , corresponding to the gradient mode or $E$ mode of the lensing deflection angle. The upper panel shows the input lensing-deflection map, whereas the lower panel shows the Wiener-filtered lensing-deflection coming from the Planck + LiteBIRD MV reconstruction. The gray regions represent the apodized $80\\,\\%$ Planck Galactic mask. For ease of visualization, the mask has been binarized after apodization to clearly delineate excluded and included regions.",
-                    "alt": "Refer to caption"
+                    "src": "/assets/research/2507.22618/figure-1.svg",
+                    "sourceUrl": "https://arxiv.org/html/2507.22618v2/s1_d1_residuals.svg",
+                    "caption": "Figure 1 : Foreground and noise residuals computed from $400$ component-separated temperature and polarization simulations in the simple-foregrounds case. Solid black lines correspond to the input signal (from left to right, $T$ , $E$ , and $B$ ). Residuals are shown for LiteBIRD (blue), Planck (orange) and Planck + LiteBIRD (green). Temperature power spectra are calculated with the $97\\,\\%$ Planck Galactic mask, while polarization results are for full sky.",
+                    "alt": "Paper figure"
                 },
                 {
-                    "src": "/assets/research/2507.22618/figure-2.png",
-                    "sourceUrl": "https://arxiv.org/html/2507.22618v2/Lensing_patches_comparison.png",
-                    "caption": "Figure 11 : $12.5^{\\circ}\\times 12.5^{\\circ}$ gnomonic projection of the lensing-deflection maps, $\\hat{\\alpha}_{LM}^{\\mathrm{MV,WF}}=\\sqrt{L(L+1)}\\hat{\\phi}_{LM}^{\\mathrm{MV,WF}}$ , corresponding to the gradient mode or $E$ mode of the lensing deflection angle. They are reconstructed from simple-foregrounds simulations and centered at Galactic coordinates $(l,b)=(270^{\\circ},-35^{\\circ})$ . All the QEs for all the experiments are plotted alongside the true input lensing-deflection map.",
-                    "alt": "Refer to caption"
+                    "src": "/assets/research/2507.22618/figure-2.svg",
+                    "sourceUrl": "https://arxiv.org/html/2507.22618v2/Planck_LiteBIRD_residuals.svg",
+                    "caption": "Figure 2 : Foreground and noise residuals computed from $400$ component-separated temperature and polarization simulations of Planck + LiteBIRD . Solid black lines correspond to the input signal (from left to right, $T$ , $E$ , and $B$ ). Residuals are shown for the no-foregrounds (blue), simple-foregrounds (orange), and complex-foreground (green) cases. Temperature power spectra are calculated with the $97\\,\\%$ Planck Galactic mask, while polarization results are for full sky.",
+                    "alt": "Paper figure"
+                },
+                {
+                    "src": "/assets/research/2507.22618/figure-3.svg",
+                    "sourceUrl": "https://arxiv.org/html/2507.22618v2/Harmonic_filtering_LiteBIRD_no_fg.svg",
+                    "caption": "Figure 3 : Ratio between the diagonal harmonic-space C-inverse filtered data of masked and full-sky angular power spectra for no-foreground LiteBIRD simulations. Results are averaged over 400 simulations. Dashed black lines correspond to the unmasked sky fraction, $f_{\\mathrm{sky},2}=\\sum_{i}w_{i}^{2}/N_{\\rm pix}$ .",
+                    "alt": "Paper figure"
                 }
             ],
             "venue": "JCAP"
@@ -143,22 +219,22 @@
             "htmlUrl": "https://arxiv.org/html/2504.01669v3",
             "figures": [
                 {
-                    "src": "/assets/research/2504.01669/figure-1.png",
-                    "sourceUrl": "https://arxiv.org/html/2504.01669v3/compare_HST_JWST.png",
-                    "caption": "Figure 9 : Comparisons of $H_{0}$ between hst Cepheids (baseline, green circles) and jwst Cepheids (squares) for different sn1 host subsamples. The CCHP (blue) and SH0ES (red) subsamples selected for jwst observations produce a difference of $3-4$ $\\,{\\rm km\\,s}^{-1}{\\rm\\,Mpc}^{-1}$ in $H_{0}$ owing to selection. The hst and jwst distance measurements themselves are in good agreement [ 26 ] .",
-                    "alt": "Refer to caption"
+                    "src": "/assets/research/2504.01669/figure-1.svg",
+                    "sourceUrl": "https://arxiv.org/html/2504.01669v3/H0_whisker_WP_filter.svg",
+                    "caption": "Figure 1 : Summary of $H_{0}$ estimates from different cosmological probes with error bars smaller than $3.5$ $\\,{\\rm km\\,s}^{-1}{\\rm\\,Mpc}^{-1}$ .",
+                    "alt": "Paper figure"
                 },
                 {
-                    "src": "/assets/research/2504.01669/figure-2.png",
-                    "sourceUrl": "https://arxiv.org/html/2504.01669v3/Ceph_Var_Cand_JWST_PL.png",
-                    "caption": "Figure 11 : Cepheid P-L relations in the Wesenheit index obtained from hst $F160W$ (grey) and jwst $F150W$ (red), showing the 2.5 reduction in scatter in NGC 4258 (left) and NGC 5584 (right), figure taken from Ref. [ 51 ] .",
-                    "alt": "Refer to caption"
+                    "src": "/assets/research/2504.01669/figure-2.svg",
+                    "sourceUrl": "https://arxiv.org/html/2504.01669v3/H0_whisker_WP.svg",
+                    "caption": "Figure 2 : Summary of $H_{0}$ estimates from all the cosmological probes in this White Paper following the order of the different sections.",
+                    "alt": "Paper figure"
                 },
                 {
-                    "src": "/assets/research/2504.01669/figure-3.jpg",
-                    "sourceUrl": "https://arxiv.org/html/2504.01669v3/figures/Masers_NGC4258_v6.jpg",
-                    "caption": "Figure 12 : The distribution and Keplerian rotation curve [ 103 , 104 ] of the 22 GHz H 2 O masers in NGC 4258. The red, blue, and green dots in the plot represent the redshifted, blueshifted, and systemic maser components, respectively.",
-                    "alt": "Refer to caption"
+                    "src": "/assets/research/2504.01669/figure-3.svg",
+                    "sourceUrl": "https://arxiv.org/html/2504.01669v3/legend.svg",
+                    "caption": "Figure 3 : Summary of models proposed to solve the $H_{0}$ tension in this White Paper following the order of the different sections.",
+                    "alt": "Paper figure"
                 }
             ],
             "venue": "Phys. Dark Univ."
@@ -197,15 +273,15 @@
                     "alt": "Refer to caption"
                 },
                 {
-                    "src": "/assets/research/2503.00636/figure-2.png",
-                    "sourceUrl": "https://ar5iv.labs.arxiv.org/html/2503.00636/assets/LAT_SURVEY_v2.png",
-                    "caption": "Figure 3 : The SO LAT survey (highlighted region with white boundaries) will cover 61% of the sky. This sky coverage overlaps that of the Rubin Observatory and much of DES, DESI, and Euclid , as shown. The background image shows the Planck 857 GHz total intensity map on a logarithmic scale.",
-                    "alt": "Refer to caption"
+                    "src": "/assets/research/2503.00636/figure-2.svg",
+                    "sourceUrl": "https://ar5iv.labs.arxiv.org/html/2503.00636/assets/ASO_compilation-1.svg",
+                    "caption": "Figure 2 : Key CMB cosmology observables that can be derived from the SO LAT sky maps: CMB temperature (TT) and polarization (EE and BB) power spectra. The different colored points with error bars show existing ( Planck and BICEP2/Keck) and forecast ( LiteBIRD and SO) power spectrum measurements from various CMB experiments. The forecast SO noise power spectra here include detector and atmospheric noise, as well as the effects of residual foregrounds after component separation, following the methodology described in Ade et al. 2019 . Planck data are also assumed to be combined with SO, as indicated in the legend. Small-scale power spectrum measurements from existing ground-based CMB experiments (e.g., ACT, SPT, POLARBEAR) are omitted here for clarity.",
+                    "alt": "Paper figure"
                 },
                 {
                     "src": "/assets/research/2503.00636/figure-3.png",
-                    "sourceUrl": "https://ar5iv.labs.arxiv.org/html/2503.00636/assets/kSZ_BOSS_DESI_Rubin_updatedlabel.png",
-                    "caption": "Figure 4 : Stacked images of ionized gas density around galaxies measured via the kSZ effect using ACT and BOSS data ( Schaan et al. 2021 , left;) , simulated full-SO-survey and DESI data (middle), and simulated full-SO-survey and Rubin data (right). Note that the left image has an overall additive offset and gradient due to residual CMB fluctuations in the stack. The enhanced SO infrastructure will improve the precision of such measurements by nearly two orders of magnitude over current data.",
+                    "sourceUrl": "https://ar5iv.labs.arxiv.org/html/2503.00636/assets/LAT_SURVEY_v2.png",
+                    "caption": "Figure 3 : The SO LAT survey (highlighted region with white boundaries) will cover 61% of the sky. This sky coverage overlaps that of the Rubin Observatory and much of DES, DESI, and Euclid , as shown. The background image shows the Planck 857 GHz total intensity map on a logarithmic scale.",
                     "alt": "Refer to caption"
                 }
             ],
@@ -251,10 +327,10 @@
                     "alt": "Refer to caption"
                 },
                 {
-                    "src": "/assets/research/2405.01621/figure-3.png",
-                    "sourceUrl": "https://arxiv.org/html/2405.01621v2/Template_maps.png",
-                    "caption": "Figure 4: Left: lensing $B$ -modes in one of the input CMB maps, projected as a scalar field onto the overlap area between the SAT and LAT masks. Right: corresponding lensing $B$ -mode template projected in the same way. In both panels, we only show multipoles between $20\\leq l\\leq 128$ and include a zoomed-in region to highlight the visual correlation between the two maps.",
-                    "alt": "Refer to caption"
+                    "src": "/assets/research/2405.01621/figure-3.svg",
+                    "sourceUrl": "https://arxiv.org/html/2405.01621v2/plot_d0s0_spectra.svg",
+                    "caption": "Figure 3: Power spectra computed for one realization of SAT $B$ -modes in all frequency channels and the corresponding lensing template, with $D_{l}=l(l+1)C_{l}/2\\pi$ . The input maps include the CMB signal, SAT-like noise at goal/optimistic levels and d0s0 foregrounds. The blue shaded areas represent the $1\\sigma$ standard deviation calculated over 500 simulations with Gaussian foregrounds. The lensing template auto-spectrum and its cross-spectrum with SAT $B$ -modes at $93\\,\\text{GHz}$ are highlighted in the top-right corner.",
+                    "alt": "Paper figure"
                 }
             ],
             "venue": "PRD"
@@ -287,22 +363,22 @@
             "htmlUrl": "https://arxiv.org/html/2403.05242v3",
             "figures": [
                 {
-                    "src": "/assets/research/2403.05242/figure-1.png",
-                    "sourceUrl": "https://arxiv.org/html/2403.05242v3/tr_fg_bsh_simsmooth_small_neff.png",
-                    "caption": "Figure 9: 1-dimensional posteriors and 2-dimensional contour plots at 68% and 95% C.L. for bandpass shift parameters $\\Delta^{\\nu}$ and the cosmological/foreground parameters most affected by the mismatch or marginalization over $\\Delta^{\\nu}$ . We compare results for runs using smooth spectra with no bandpass shift analysed with: $\\Delta^{\\nu}=0$ ( fid-smooth , in dashed blue), $\\Delta^{\\nu}\\neq 0$ ( $\\Delta$ sys-smooth , in red) and $\\Delta^{\\nu}$ varied with different priors ( $\\Delta\\mathcal{N}1$ -smooth : Gaussian prior with $\\sigma=1$ GHz, in gray; $\\Delta\\mathcal{U}$ -smooth : flat priors, in green). The vertical dotted lines represent the input, fiducial value of the parameters in the simulation. We can notice the very strong correlations between $\\Delta^{\\nu}$ and foreground parameters. These cause degradation of the constraining power for foreground parameters, especially in the green case (flat priors). In the red case (mismatch), since all $\\Delta^{\\nu}$ parameters are fixed we see stronger biased but no degradation of the posteriors.",
-                    "alt": "Refer to caption"
+                    "src": "/assets/research/2403.05242/figure-1.svg",
+                    "sourceUrl": "https://arxiv.org/html/2403.05242v3/Delta_sigma_bsh_tt.svg",
+                    "caption": "Figure 1: Difference in the TT multi-frequency power spectra in units of $\\sigma_{D_{\\ell}}$ when introducing a bandpass shift. We plot residual spectra for $D^{\\mathrm{TT}}_{\\ell,\\mathrm{CMB}}$ (in orange) and $D^{\\mathrm{TT},\\nu_{1}\\nu_{2}}_{\\ell,\\mathrm{FG}}$ (in red). Differences are computed from the bestfit parameters of two MCMC runs, assuming $\\Lambda$ CDM: the ideal case without systematics, and the case where we marginalize over bandpass shifts with flat priors (more details in Section 5 and Appendix B ). Therefore, the shape of the residuals is due to both the impact of the systematics and to the interplay of systematics, cosmological and foreground parameters in the joint fit. As expected, due to the frequency-dependent nature of the passband shift, residual for the power spectra of the foreground components are much more relevant. We also plot in grey the $\\Delta D_{\\ell,\\text{CMB}}$ / $\\sigma_{D_{\\ell}}$ , where the difference is computed between the bestfit of the ideal case without systematics and the same bestfit but with $N_{\\rm eff}$ fixed to $3.144$ (corresponding to a $2\\sigma$ shift with respect to the expected value $N_{\\rm eff}=3.044$ in $\\Lambda$ CDM ). Note the similarity in the shapes of the orange and grey curves (see details in the main text). In all cases, dashed lines correspond to a negative difference.",
+                    "alt": "Paper figure"
                 },
                 {
-                    "src": "/assets/research/2403.05242/figure-2.png",
-                    "sourceUrl": "https://arxiv.org/html/2403.05242v3/tr_alfa_simsmooth_small_neff.png",
-                    "caption": "Figure 10: Same as Fig. 9 but for the case in which we explore variations in polarization angles with Gaussian priors $\\mathcal{N}(0,0.25)^{\\circ}$ (in red) and flat priors $[0,10]^{\\circ}$ (in green), while the dashed blue shows the benchmark $\\Lambda$ CDM $+N_{\\rm eff}$ case. The vertical dotted lines represent the fiducial parameters used to generate the simulations. We notice that the posteriors of $\\alpha^{\\nu}$ peak close to $1^{\\circ}$ when using a flat positive prior, which causes biases in cosmological parameters (see Fig. 6 ), especially in the ones shown here.",
-                    "alt": "Refer to caption"
+                    "src": "/assets/research/2403.05242/figure-2.svg",
+                    "sourceUrl": "https://arxiv.org/html/2403.05242v3/Delta_sigma_polang_ee.svg",
+                    "caption": "Figure 2: Same as Fig. 1 , but highlighting the effect of non-ideal polarization angles on EE power spectra. The spectra affected by systematics are computed from the bestfit parameters of a MCMC run where we marginalize over polarization angles with flat priors. We plot residual spectra for $D^{\\mathrm{EE}}_{\\ell,\\mathrm{CMB}}$ in light green and $D^{\\mathrm{EE},\\nu_{1}\\nu_{2}}_{\\ell,\\mathrm{FG}}$ in dark green. The effect of non-ideal polarization angles produces a more prominent impact on the CMB power spectrum. Note that the shape of the CMB residuals is similar to the difference arising from a $2\\sigma$ change in $N_{\\rm eff}$ with respect to the standard expected value (grey curve).",
+                    "alt": "Paper figure"
                 },
                 {
-                    "src": "/assets/research/2403.05242/figure-3.png",
-                    "sourceUrl": "https://arxiv.org/html/2403.05242v3/tr_cosmo+fg_calE_fl_calch_g0.01_bsh_g1_nosys_small.png",
-                    "caption": "Figure 23: Posteriors for $\\mathrm{Cal}^{\\nu}$ and $\\mathrm{Cal}_{\\rm E}^{\\nu}$ and the cosmological and foreground parameters most correlated with them. We compare results for $\\Lambda$ CDM with Gaussian priors on $\\mathrm{Cal}^{\\nu}$ and flat priors on $\\mathrm{Cal}_{\\rm{E}}^{\\nu}$ (C $\\mathcal{N}0.01$ -smooth , in red), to the one with systematic parameters fixed to fiducial, ideal value ( fid-smooth , in dashed blue). There are also the posteriors for the cases with calibrations and bandpass shifts (with Gaussian priors $\\sigma=1$ GHz, C $\\mathcal{N}0.01\\Delta\\mathcal{N}1$ -smooth , in gray). These results are obtained using smooth spectra without systematics, see Table 3 . The vertical dotted lines represent the fiducial parameters used to generate the simulation, summarized in Table 1 . See the text for more discussion. The most relevant correlation in the case in which only calibrations are marginalized (red contours) is between Cal ν and $a_{s}$ , $a_{p}$ , which are the amplitudes of the most relevant foreground components (see Fig. 12 ). When marginalizing over both calibrations and $\\Delta^{\\nu}$ , this correlation is attenuated and the foreground posteriors widen due to degeneracies with bandpass shifts.",
-                    "alt": "Refer to caption"
+                    "src": "/assets/research/2403.05242/figure-3.svg",
+                    "sourceUrl": "https://arxiv.org/html/2403.05242v3/Delta_sigma_cal_ee.svg",
+                    "caption": "Figure 3: Same as Fig. 1 , but highlighting the effect on the EE power spectra of non-ideal calibrations. The spectra affected by systematics are computed from the bestfit parameters of a MCMC run where we marginalize over polarization efficiencies with flat priors and over calibrations per channel with a Gaussian prior. We plot residual spectra for $D^{\\mathrm{EE}}_{\\ell,\\mathrm{CMB}}$ in cyan and $D^{\\mathrm{EE},\\nu_{i}\\nu_{j}}_{\\ell,\\mathrm{FG}}$ in blue. Note that the shape of the CMB residuals is similar to the difference arising from a $2\\sigma$ change in $N_{\\rm eff}$ with respect to the standard expected value (grey curve).",
+                    "alt": "Paper figure"
                 }
             ],
             "venue": "JCAP"
@@ -323,16 +399,22 @@
             "htmlUrl": "https://arxiv.org/html/2312.05184v1",
             "figures": [
                 {
-                    "src": "/assets/research/2312.05184/figure-1.png",
+                    "src": "/assets/research/2312.05184/figure-1.svg",
+                    "sourceUrl": "https://arxiv.org/html/2312.05184v1/simFG2.svg",
+                    "caption": "Figure 1 : Foreground residuals and noise presented in our component-separated polarization maps. The solid black line represents the signal. The left and right panels display the $E$ - and $B$ -mode residuals, respectively. We illustrate the residuals for two foreground models, s0d0 (red) and s1d1 (green). Note that the green curves deviate significantly from the assumed model during component separation, substantially increasing residuals. Both spectra are computed from $500$ full-sky simulations.",
+                    "alt": "Paper figure"
+                },
+                {
+                    "src": "/assets/research/2312.05184/figure-2.png",
                     "sourceUrl": "https://arxiv.org/html/2312.05184v1/recMaps.png",
                     "caption": "Figure 2 : Lensing convergence map, which is defined in harmonic space as $\\kappa_{LM}\\equiv L(L+1)\\phi_{LM}/2$ in harmonic space, obtained from one realization of the SET1 s1d1 simulation. The map contains multipole of $2 Left : The input map used to remap the primary CMB. Right : The Wiener-filtered reconstructed map. The map resolution is $5$ arcmin-pixel -1 .",
                     "alt": "Refer to caption"
                 },
                 {
-                    "src": "/assets/research/2312.05184/figure-2.png",
-                    "sourceUrl": "https://arxiv.org/html/2312.05184v1/recCor1.png",
-                    "caption": "Figure 10 : Correlation matrix of the binned angular power spectra for the s1d1 case. The left panel represents results obtained using MCN0, while the right panel illustrates outcomes with RDN0. Notably, the utilization of RDN0 leads to a reduction in correlations within the angular power spectra.",
-                    "alt": "Refer to caption"
+                    "src": "/assets/research/2312.05184/figure-3.svg",
+                    "sourceUrl": "https://arxiv.org/html/2312.05184v1/recQCL.svg",
+                    "caption": "Figure 3 : Binned angular power spectrum of the lensing potential shown in the black with error bars. The mean and standard deviation are obtained from $400$ realizations of the SET1 simulation. The red and green solid lines are the MCN0 and MCN1 biases, respectively. The mean field is shown with a blue line. We use the s1d1 model for this analysis. We show the power spectrum up to $L=600$ since the power spectrum at $L>600$ is significantly noise-dominant.",
+                    "alt": "Paper figure"
                 }
             ],
             "venue": "JCAP"
@@ -353,15 +435,21 @@
             "htmlUrl": "https://arxiv.org/html/2312.05194v1",
             "figures": [
                 {
-                    "src": "/assets/research/2312.05194/figure-1.png",
-                    "sourceUrl": "https://arxiv.org/html/2312.05194v1/fig_litebird.png",
-                    "caption": "Figure 3 : Survey windows for each observation in Galactic coordinate used in our analysis.",
-                    "alt": "Refer to caption"
+                    "src": "/assets/research/2312.05194/figure-1.svg",
+                    "sourceUrl": "https://arxiv.org/html/2312.05194v1/fig_kernel.svg",
+                    "caption": "Figure 1 : Kernel function for CMB lensing, CIB, Euclid , and LSST galaxies (see text in Sec. 2.2.5 for the definitions). The different colors represent different redshift bins for galaxy surveys defined in Sec. 2.2.3 . The function is normalized so that the peak is unity.",
+                    "alt": "Paper figure"
                 },
                 {
-                    "src": "/assets/research/2312.05194/figure-2.png",
-                    "sourceUrl": "https://arxiv.org/html/2312.05194v1/fig_bmap_inp.png",
-                    "caption": "Figure 4 : Partial maps of the full-sky $B$ -mode polarization (Left) and lensing $B$ -mode template (Right). For the lensing $B$ -mode template, we use mass tracers from the CMB-S4 lensing map, the CIB, galaxies, and the internal lensing map.",
+                    "src": "/assets/research/2312.05194/figure-2.svg",
+                    "sourceUrl": "https://arxiv.org/html/2312.05194v1/fig_rho_add-lb.svg",
+                    "caption": "Figure 2 : Left : Correlation coefficients between the ideal full-sky CMB lensing and observed lensing mass-tracer maps obtained by combining several of the LiteBIRD lensing maps with the CIB, galaxy number density from Euclid and LSST, and CMB-S4 lensing maps. Right : Same as the left panel but for the correlation coefficients for each external data set taken separately, i.e., the CIB, galaxies from Euclid and LSST, and CMB-S4.",
+                    "alt": "Paper figure"
+                },
+                {
+                    "src": "/assets/research/2312.05194/figure-3.png",
+                    "sourceUrl": "https://arxiv.org/html/2312.05194v1/fig_litebird.png",
+                    "caption": "Figure 3 : Survey windows for each observation in Galactic coordinate used in our analysis.",
                     "alt": "Refer to caption"
                 }
             ],
@@ -393,7 +481,26 @@
             "arxivUrl": "https://arxiv.org/abs/2203.02495v2",
             "pdfUrl": "https://arxiv.org/pdf/2203.02495v2",
             "htmlUrl": "https://arxiv.org/html/2203.02495v2",
-            "figures": [],
+            "figures": [
+                {
+                    "src": "/assets/research/2203.02495/figure-1.svg",
+                    "sourceUrl": "https://arxiv.org/html/2203.02495v2/error_count_correction_w_tod.svg",
+                    "caption": "Figure 1: Example of encoder data with a wrong count and corresponding detector signal. The horizontal axis is the rotation count of the HWP, which takes $0.5\\,\\mathrm{s}$ per rotation. The top panel shows HWP encoder data subtracted by the regular drift, $\\omega t$ . The blue points are raw encoder counts sampled at $191\\,\\mathrm{Hz}$ . The uniform pattern is quantization noise due to the resolution of the encoder plate by $0\\fdg 5$ . The blue line shows the interpolated angle using a timestamp. The wavy pattern on it is the actual rotation jitter of the HWP. In the third rotation, it jumps by $0\\fdg 5$ due to an error count and is reset by the indexing signal. The orange line shows the correction in 19 , which linearly interpolates the jump. The green points show the new method, in which we fix the error at the encoder count level and then apply timestamp interpolation. The green line is the result, which keeps the actual HWP angle jitter. The bottom panel shows the detector signal of Stokes $U$ component in the instrumental coordinates. 19 data, the orange line, show a glitch, which is consistent with the expectation by Equation 3 , the black line. In the new data, the green line, the HWPSS is subtracted correctly, and the glitch disappears.",
+                    "alt": "Paper figure"
+                },
+                {
+                    "src": "/assets/research/2203.02495/figure-2.svg",
+                    "sourceUrl": "https://arxiv.org/html/2203.02495v2/kurtosis.svg",
+                    "caption": "Figure 2: Distribution of kurtosis computed for the common mode of the detector timestream. The blue line shows 19 data, and the red line shows new one with the encoder correction. The dashed lines are upper and lower thresholds for the data selection. When the timestream follows the normal distribution, the kurtosis becomes 0. Glitches make the kurtosis $>0$ as in the 19 data. Kurtosis $<0$ is due to residual low-frequency noise.",
+                    "alt": "Paper figure"
+                },
+                {
+                    "src": "/assets/research/2203.02495/figure-3.svg",
+                    "sourceUrl": "https://arxiv.org/html/2203.02495v2/fig_pipeline.svg",
+                    "caption": "Figure 3: Schematic view of the steps in our power spectrum estimation pipeline. Each box represents an analysis procedure, input data, or its product. The arrows show the flow of the pipeline, where the dotted arrows show the flow for the null test especially. All the details of the pipeline are described in 19 . The main change in this work is the update of the input Polarbear data to the new data set, as described in Section II . The other procedures of the pipeline are almost the same as in 19 , except for the minor change in the overall calibration, as described in the text.",
+                    "alt": "Paper figure"
+                }
+            ],
             "venue": "ApJ"
         },
         {

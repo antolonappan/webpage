@@ -218,13 +218,13 @@ const extractFiguresFromHtml = async (paper, figureLimit) => {
                 }
 
                 const figureHtml = match[1];
-                const imgTag = figureHtml.match(/<img\b[^>]*>/i)?.[0];
+                const imageTag = figureHtml.match(/<(?:img|object)\b[^>]*>/i)?.[0];
 
-                if (!imgTag) {
+                if (!imageTag) {
                     continue;
                 }
 
-                const src = getAttribute(imgTag, "src");
+                const src = getAttribute(imageTag, "src") || getAttribute(imageTag, "data");
                 const captionHtml = figureHtml.match(/<figcaption\b[^>]*>([\s\S]*?)<\/figcaption>/i)?.[1] || "";
 
                 if (!src || !captionHtml) {
@@ -239,7 +239,7 @@ const extractFiguresFromHtml = async (paper, figureLimit) => {
                     src: publicPath,
                     sourceUrl: imageUrl,
                     caption: cleanHtmlText(captionHtml),
-                    alt: getAttribute(imgTag, "alt") || "Paper figure"
+                    alt: getAttribute(imageTag, "alt") || "Paper figure"
                 });
 
                 if (index < figureMatches.length - 1) {
