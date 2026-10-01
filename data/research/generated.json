@@ -1,5 +1,5 @@
 {
-    "generatedAt": "2026-09-09T10:43:09.420Z",
+    "generatedAt": "2026-10-01T09:38:14.485Z",
     "papers": [
         {
             "arxivId": "2609.09149",
@@ -14,8 +14,8 @@
             "published": "2026-09-08T17:59:11Z",
             "updated": "2026-09-08T17:59:11Z",
             "date": "Sep 2026",
-            "doi": "",
-            "doiUrl": "",
+            "doi": "10.3847/2041-8213/aea401",
+            "doiUrl": "https://doi.org/10.3847/2041-8213/aea401",
             "arxivUrl": "https://arxiv.org/abs/2609.09149v1",
             "pdfUrl": "https://arxiv.org/pdf/2609.09149v1",
             "htmlUrl": "https://arxiv.org/html/2609.09149v1",
@@ -264,27 +264,8 @@
             "doiUrl": "https://doi.org/10.48550/arXiv.2503.00636",
             "arxivUrl": "https://arxiv.org/abs/2503.00636v3",
             "pdfUrl": "https://arxiv.org/pdf/2503.00636v3",
-            "htmlUrl": "https://ar5iv.labs.arxiv.org/html/2503.00636",
-            "figures": [
-                {
-                    "src": "/assets/research/2503.00636/figure-1.png",
-                    "sourceUrl": "https://ar5iv.labs.arxiv.org/html/2503.00636/assets/tex/Figures/ASO_Timeline.png",
-                    "caption": "Figure 1 : Timeline of the Simons Observatory. The sensitivity, indicated by the overall vertical extent of each ellipse, approximates the survey-science reach of the different programs. The timing of SO and its broad sky coverage are ideally matched to the Rubin Observatory, DESI (2021-26), Euclid (launched in July 2023), and Roman (due to launch no later than 2027). The 20,000 square degrees of overlapping sky coverage with Rubin is key to achieving the SO science goals. A cutaway of the SO Large Aperture Telescope is shown, along with the Large Aperture Telescope Receiver. The six new optics tubes described in Sec. 2 are represented in orange on the front of the receiver.",
-                    "alt": "Refer to caption"
-                },
-                {
-                    "src": "/assets/research/2503.00636/figure-2.svg",
-                    "sourceUrl": "https://ar5iv.labs.arxiv.org/html/2503.00636/assets/ASO_compilation-1.svg",
-                    "caption": "Figure 2 : Key CMB cosmology observables that can be derived from the SO LAT sky maps: CMB temperature (TT) and polarization (EE and BB) power spectra. The different colored points with error bars show existing ( Planck and BICEP2/Keck) and forecast ( LiteBIRD and SO) power spectrum measurements from various CMB experiments. The forecast SO noise power spectra here include detector and atmospheric noise, as well as the effects of residual foregrounds after component separation, following the methodology described in Ade et al. 2019 . Planck data are also assumed to be combined with SO, as indicated in the legend. Small-scale power spectrum measurements from existing ground-based CMB experiments (e.g., ACT, SPT, POLARBEAR) are omitted here for clarity.",
-                    "alt": "Paper figure"
-                },
-                {
-                    "src": "/assets/research/2503.00636/figure-3.png",
-                    "sourceUrl": "https://ar5iv.labs.arxiv.org/html/2503.00636/assets/LAT_SURVEY_v2.png",
-                    "caption": "Figure 3 : The SO LAT survey (highlighted region with white boundaries) will cover 61% of the sky. This sky coverage overlaps that of the Rubin Observatory and much of DES, DESI, and Euclid , as shown. The background image shows the Planck 857 GHz total intensity map on a logarithmic scale.",
-                    "alt": "Refer to caption"
-                }
-            ],
+            "htmlUrl": "https://arxiv.org/html/2503.00636",
+            "figures": [],
             "venue": "JCAP"
         },
         {
