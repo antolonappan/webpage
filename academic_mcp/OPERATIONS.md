@@ -14,6 +14,8 @@ From `academic_mcp`, run `sam validate --lint`, `sam build`, and `sam deploy --n
 
 The first deployment in account `851725343143` is stack `academic-mcp` in `us-east-2`. It outputs function `academic-mcp-AcademicTools-vYEC2HqRUQUe`. The day-to-day `academic-mcp` and default CLI profiles use Identity Center permission set `AcademicMcpInvoke`, which invokes only this function. A temporary `AcademicMcpBootstrapAdmin` assignment was removed after deployment and the role is not for normal use. The region-local SAM artifact bucket is `aws-sam-cli-managed-default-samclisourcebucket-g8fnhcmboihx`. The stack is tagged `Project=academic-mcp`, `Owner=antolonappan`, `Environment=private`. Claude Desktop and local Codex have an `academic_website` stdio server entry; both point to the project virtual environment and `bridge.py`.
 
+The separate `so-builders-panel` application in `us-east-1` was removed at the owner's request after inventory. Its Amplify app, CloudFormation stack, API, Lambda, Cognito pool, seven DynamoDB tables, log group, and Virginia SAM artifact bucket/stack were deleted. The Ohio website, MCP stack, and budget were verified afterward. The temporary administrator assignment used for cleanup was removed again.
+
 The tool set includes listing selected publications, arXiv and INSPIRE discovery, one-paper DOI/author/journal preview, exact arXiv-ID duplicate check, and INSPIRE citation preview. `stage_publication` and `prepare_publication_update` are present but return a disabled error until a secret ARN is explicitly supplied on a subsequent deployment. Figure refresh and citation updates run only in a draft workflow. Do not claim the remote ChatGPT path works on the local IAM bridge.
 
 ## Costs and alerts
@@ -36,9 +38,9 @@ Refresh the SSO login with `aws sso login --profile PROFILE` when it expires. Re
 
 1. Disconnect the local `academic_website` MCP entries in Claude and Codex and stop invoking the function.
 2. If a Gateway or OAuth identity provider was later created, remove its targets, Gateway, scoped execution role, and provider resources. This initial stack creates none.
-3. Delete the `academic-mcp` CloudFormation stack in `us-east-2`. Confirm Lambda, execution role, and log group are deleted. The Ohio SAM artifact bucket is outside that stack. Verify no other Ohio SAM stack uses it, empty it, then delete the Ohio `aws-sam-cli-managed-default` stack to remove the bucket. Do not touch the Virginia SAM bucket owned by `so-builders-panel`.
+3. Delete the `academic-mcp` CloudFormation stack in `us-east-2`. Confirm Lambda, execution role, and log group are deleted. The Ohio SAM artifact bucket is outside that stack. Verify no other Ohio SAM stack uses it, empty it, then delete the Ohio `aws-sam-cli-managed-default` stack to remove the bucket.
 4. Delete budget `academic-mcp-account-monthly-5usd` and any later Secrets Manager secret. Remove the `AcademicMcpInvoke` account assignment and permission set. The unassigned bootstrap permission set may also be deleted. Check no MCP-tagged resources or ongoing charges remain.
-5. Remove the local virtual environment and related AWS CLI profiles. Keep or close the draft PR according to whether the code should remain in the website repository. Do not delete either existing Amplify app, the website DNS zone, or the separate `so-builders-panel` stack.
+5. Remove the local virtual environment and related AWS CLI profiles. Keep or close the draft PR according to whether the code should remain in the website repository. Do not delete the existing `webpage` Amplify app or website DNS zone.
 6. IAM Identity Center instance `ssoins-6684c85b9c3aebbb` and AWS Organization `o-3vhbcruubp` were created during setup. Remove these only if no other users, applications, or account assignments depend on them; delete the instance before the organization. This also removes the SSO login used by other AWS work, so plan alternate administrative access first.
 
 ## Future extensions
