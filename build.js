@@ -3,6 +3,7 @@ const path = require("path");
 const { execFileSync } = require("child_process");
 const katex = require("katex");
 const { createTutorialRenderer, labelId } = require("./scripts/tutorial-renderer");
+const { renderHomeContent } = require("./scripts/home-page");
 
 const outDir = __dirname;
 const rootDir = __dirname;
@@ -367,31 +368,6 @@ const paperMarkup = papers.map((paper, index) => {
                     </article>`;
 }).join("");
 
-const latestFigure = latestPaper.figures && latestPaper.figures[0];
-const bannerFigure = latestPaper.figures && (latestPaper.figures[2] || latestPaper.figures[0]);
-
-const latestMarkup = `
-                <section class="feature-panel" aria-labelledby="latest-title">
-                    <div>
-                        <p class="section-kicker">Latest Work</p>
-                        <h2 id="latest-title">${renderLatexText(latestPaper.title)}</h2>
-                        <p>${renderLatexText(latestPaper.description.split(". ").slice(0, 2).join(". "))}.</p>
-                        <div class="feature-links">
-                            ${linkMarkup(latestPaper.arxivUrl, "Read on arXiv", "theme-button")}
-                            ${linkMarkup(latestPaper.pdfUrl, "PDF", "theme-button")}
-                            ${latestPaper.code && latestPaper.code[0] ? linkMarkup(latestPaper.code[0].url, "Associated Code", "theme-button theme-button-code") : ""}
-                        </div>
-                    </div>
-                    ${latestFigure ? `
-                    <figure>
-                        ${pictureMarkup({
-                            src: latestFigure.src,
-                            alt: latestFigure.alt || latestPaper.title
-                        })}
-                        <figcaption>${renderLatexText(latestFigure.caption)}</figcaption>
-                    </figure>` : ""}
-                </section>`;
-
 const sidebarLinksMarkup = contacts.map((contact) => `
                     <a href="${escapeAttribute(contact.href)}" ${contact.kind === "email" ? "" : "target=\"_blank\" rel=\"noopener noreferrer\""}>
                         ${iconSvg(contact.kind)}
@@ -535,7 +511,7 @@ const renderBanner = () => `
         })}
     </div>`;
 
-const renderPage = ({ title, description, pathName, activeKey, content }) => `<!DOCTYPE html>
+const renderPage = ({ title, description, pathName, activeKey, content, home = false }) => `<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
@@ -546,10 +522,13 @@ const renderPage = ({ title, description, pathName, activeKey, content }) => `<!
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="theme-color" content="${THEME_COLOR}">
     <link rel="canonical" href="${pageUrl(pathName)}">
-    <link rel="preload" as="image" href="/assets/images/cmb.jpg">
-    <link rel="preload" as="image" href="/assets/images/anto.jpg">
+${home ? `    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..700&amp;family=STIX+Two+Text:wght@400..700&amp;display=swap">` : `    <link rel="preload" as="image" href="/assets/images/cmb.jpg">
+    <link rel="preload" as="image" href="/assets/images/anto.jpg">`}
     <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
-    <link rel="stylesheet" href="/assets/css/styles.css">
+    <link rel="stylesheet" href="/assets/css/styles.css">${home ? `
+    <link rel="stylesheet" href="/assets/css/home.css">` : ""}
     <link rel="icon" href="/favicon/favicon.ico">
     <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
@@ -564,7 +543,7 @@ const renderPage = ({ title, description, pathName, activeKey, content }) => `<!
     <meta name="twitter:image" content="${SITE_URL}/assets/images/cmb.jpg">
     <script type="application/ld+json">${JSON.stringify(structuredData).replace(/</g, "\\u003c")}</script>
 </head>
-<body>
+<body${home ? " class=\"home\"" : ""}>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header" id="top">
@@ -574,40 +553,25 @@ ${renderNav(activeKey)}
         </nav>
     </header>
 
-${renderBanner()}
+${home ? `    <main id="main">${content}
+    </main>` : `${renderBanner()}
 
     <main id="main" class="page-shell">
 ${renderSidebar()}
         <div class="content-column">
 ${content}
         </div>
-    </main>
+    </main>`}
 
     <footer class="site-footer">
         <p>© ${new Date().getUTCFullYear()} Anto Idicherian Lonappan</p>
         <a href="#top">Back to top</a>
     </footer>
 
-    <script src="/assets/js/app.js" defer></script>
+    <script src="/assets/js/${home ? "home" : "app"}.js" defer></script>
 </body>
 </html>
 `;
-
-const homeContent = `
-            <section class="content-section intro-section" aria-labelledby="about-title">
-                <p class="section-kicker">About</p>
-                <h2 id="about-title">Cosmology from weak signals in the microwave sky.</h2>
-                <p class="lead">I work on the faint signals hidden in CMB polarization maps, building analysis methods that help turn precision sky measurements into tests of fundamental physics.</p>
-                <div class="profile-copy">
-                    <p>${escapeHtml(about.section1)}</p>
-                    <p>${escapeHtml(about.section2)}</p>
-                </div>
-            </section>
-            <section class="content-section home-latest-section" aria-labelledby="home-latest-title">
-                <p class="section-kicker">Recent Paper</p>
-                <h2 id="home-latest-title">Latest publication</h2>
-                ${latestMarkup}
-            </section>`;
 
 const publicationsContent = `
             <section class="content-section publication-section" aria-labelledby="publications-title">
@@ -856,7 +820,19 @@ const outputPages = [
         activeKey: "home",
         title: SITE_TITLE,
         description: SITE_DESCRIPTION,
-        content: homeContent
+        home: true,
+        content: renderHomeContent({
+            papers,
+            about,
+            profile: config.profile,
+            contacts,
+            tutorialChapters: cmbTutorialChapters,
+            escapeHtml,
+            escapeAttribute,
+            renderLatexText,
+            pictureMarkup,
+            iconSvg
+        })
     },
     {
         output: "publications/index.html",
@@ -2381,6 +2357,8 @@ const main = () => {
     }
     write(path.join(assetsDir, "css/styles.css"), css);
     write(path.join(assetsDir, "js/app.js"), js);
+    write(path.join(assetsDir, "css/home.css"), fs.readFileSync(path.join(rootDir, "src/home.css"), "utf8"));
+    write(path.join(assetsDir, "js/home.js"), fs.readFileSync(path.join(rootDir, "src/home.js"), "utf8"));
 
     outputPages.forEach((page) => {
         write(path.join(outDir, page.output), renderPage(page));
