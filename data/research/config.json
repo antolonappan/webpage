@@ -29,6 +29,12 @@
     "defaultFigureLimit": 3,
     "papers": [
         {
+            "arxivId": "2612.13768"
+        },
+        {
+            "arxivId": "2611.24939"
+        },
+        {
             "arxivId": "2609.09149"
         },
         {
