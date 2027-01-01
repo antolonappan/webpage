@@ -1,0 +1,10 @@
+[
+    {
+        "slug": "cmb",
+        "title": "The cosmic microwave background, from first principles",
+        "summary": "Build a compact CMB pipeline step by step, from the expanding universe to the temperature, polarization, lensing and tensor spectra.",
+        "href": "/tutorial/cmb/",
+        "notebook": "/assets/tutorials/cmb/files/cmb_tutorial.ipynb",
+        "pdf": "/assets/tutorials/cmb/files/cmb_tutorial.pdf"
+    }
+]

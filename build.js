@@ -3,7 +3,7 @@ const path = require("path");
 const { execFileSync } = require("child_process");
 const katex = require("katex");
 const { createTutorialRenderer, labelId } = require("./scripts/tutorial-renderer");
-const { renderHomeContent } = require("./scripts/home-page");
+const { createSitePages } = require("./scripts/site-pages");
 
 const outDir = __dirname;
 const rootDir = __dirname;
@@ -511,7 +511,7 @@ const renderBanner = () => `
         })}
     </div>`;
 
-const renderPage = ({ title, description, pathName, activeKey, content, home = false }) => `<!DOCTYPE html>
+const renderPage = ({ title, description, pathName, activeKey, content, full = false }) => `<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
@@ -522,13 +522,14 @@ const renderPage = ({ title, description, pathName, activeKey, content, home = f
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="theme-color" content="${THEME_COLOR}">
     <link rel="canonical" href="${pageUrl(pathName)}">
-${home ? `    <link rel="preconnect" href="https://fonts.googleapis.com">
+${full ? "" : `    <link rel="preload" as="image" href="/assets/images/cmb.jpg">
+    <link rel="preload" as="image" href="/assets/images/anto.jpg">
+`}    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..700&amp;family=STIX+Two+Text:wght@400..700&amp;display=swap">` : `    <link rel="preload" as="image" href="/assets/images/cmb.jpg">
-    <link rel="preload" as="image" href="/assets/images/anto.jpg">`}
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..700&amp;family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&amp;family=Special+Elite&amp;display=swap">
     <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
-    <link rel="stylesheet" href="/assets/css/styles.css">${home ? `
-    <link rel="stylesheet" href="/assets/css/home.css">` : ""}
+    <link rel="stylesheet" href="/assets/css/styles.css">
+    <link rel="stylesheet" href="/assets/css/site.css">
     <link rel="icon" href="/favicon/favicon.ico">
     <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
@@ -543,7 +544,7 @@ ${home ? `    <link rel="preconnect" href="https://fonts.googleapis.com">
     <meta name="twitter:image" content="${SITE_URL}/assets/images/cmb.jpg">
     <script type="application/ld+json">${JSON.stringify(structuredData).replace(/</g, "\\u003c")}</script>
 </head>
-<body${home ? " class=\"home\"" : ""}>
+<body class="${full ? "site" : "classic"}">
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header" id="top">
@@ -553,7 +554,7 @@ ${renderNav(activeKey)}
         </nav>
     </header>
 
-${home ? `    <main id="main">${content}
+${full ? `    <main id="main">${content}
     </main>` : `${renderBanner()}
 
     <main id="main" class="page-shell">
@@ -568,7 +569,8 @@ ${content}
         <a href="#top">Back to top</a>
     </footer>
 
-    <script src="/assets/js/${home ? "home" : "app"}.js" defer></script>
+    <script src="/assets/js/app.js" defer></script>${full ? `
+    <script src="/assets/js/site.js" defer></script>` : ""}
 </body>
 </html>
 `;
@@ -813,6 +815,30 @@ const cmbTutorialContent = `
                 </div>
             </section>`;
 
+// A new tutorial is one more entry in tutorials.json, with its chapters as { label, pathName }.
+const tutorials = require(path.join(rootDir, "data/tutorials/tutorials.json")).map((tutorial) => ({
+    ...tutorial,
+    chapters: tutorial.slug === "cmb" ? cmbTutorialChapters : tutorial.chapters || []
+}));
+
+const sitePages = createSitePages({
+    papers,
+    about,
+    profile: config.profile,
+    contacts,
+    tutorials,
+    escapeHtml,
+    escapeAttribute,
+    renderLatexText,
+    plainText,
+    pictureMarkup,
+    iconSvg,
+    codeMarkup,
+    figureMarkup,
+    paperId,
+    paperSearchText
+});
+
 const outputPages = [
     {
         output: "index.html",
@@ -820,19 +846,8 @@ const outputPages = [
         activeKey: "home",
         title: SITE_TITLE,
         description: SITE_DESCRIPTION,
-        home: true,
-        content: renderHomeContent({
-            papers,
-            about,
-            profile: config.profile,
-            contacts,
-            tutorialChapters: cmbTutorialChapters,
-            escapeHtml,
-            escapeAttribute,
-            renderLatexText,
-            pictureMarkup,
-            iconSvg
-        })
+        full: true,
+        content: sitePages.home
     },
     {
         output: "publications/index.html",
@@ -840,7 +855,8 @@ const outputPages = [
         activeKey: "publications",
         title: "Publications | Anto Idicherian Lonappan",
         description: "Selected publications by Anto Idicherian Lonappan, with arXiv links, abstracts, figures, DOI records, and associated code repositories.",
-        content: publicationsContent
+        full: true,
+        content: sitePages.publications
     },
     {
         output: "research/index.html",
@@ -856,7 +872,8 @@ const outputPages = [
         activeKey: "tutorial",
         title: "Tutorial | Anto Idicherian Lonappan",
         description: "Computational CMB cosmology tutorials and companion notebooks by Anto Idicherian Lonappan.",
-        content: tutorialIndexContent
+        full: true,
+        content: sitePages.tutorialIndex
     },
     {
         output: "tutorial/cmb/index.html",
@@ -2357,8 +2374,8 @@ const main = () => {
     }
     write(path.join(assetsDir, "css/styles.css"), css);
     write(path.join(assetsDir, "js/app.js"), js);
-    write(path.join(assetsDir, "css/home.css"), fs.readFileSync(path.join(rootDir, "src/home.css"), "utf8"));
-    write(path.join(assetsDir, "js/home.js"), fs.readFileSync(path.join(rootDir, "src/home.js"), "utf8"));
+    write(path.join(assetsDir, "css/site.css"), fs.readFileSync(path.join(rootDir, "src/site.css"), "utf8"));
+    write(path.join(assetsDir, "js/site.js"), fs.readFileSync(path.join(rootDir, "src/site.js"), "utf8"));
 
     outputPages.forEach((page) => {
         write(path.join(outDir, page.output), renderPage(page));
