@@ -37,7 +37,9 @@ const createSitePages = ({ papers, about, person, profile, contacts, tutorials, 
         link(paper.arxivUrl, "arXiv"),
         link(paper.pdfUrl, "PDF"),
         link(paper.doiUrl, "DOI"),
-        paper.code && paper.code[0] ? link(paper.code[0].url, "Code") : ""
+        paper.code && paper.code[0] ? link(paper.code[0].url, "Code") : "",
+        Number.isInteger(paper.citationCount) && paper.citationCount >= 0 && paper.citationSource
+            ? link(paper.citationSource, `INSPIRE citations: ${paper.citationCount}`) : ""
     ].join("");
 
     // ---- Map of papers: one line per topic, one column per year ----

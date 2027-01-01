@@ -293,7 +293,11 @@ const main = async () => {
             date: paperConfig.date || paper.date,
             venue: paperConfig.venue || "",
             doi,
-            doiUrl: doi ? `https://doi.org/${doi}` : ""
+            doiUrl: doi ? `https://doi.org/${doi}` : "",
+            ...(Number.isInteger(paperConfig.citationCount) && paperConfig.citationCount >= 0 &&
+                /^https:\/\/inspirehep\.net\/api\/arxiv\/[0-9]{4}\.[0-9]{4,5}$/.test(paperConfig.citationSource || "")
+                ? { citationCount: paperConfig.citationCount, citationSource: paperConfig.citationSource }
+                : {})
         });
 
         await wait(300);

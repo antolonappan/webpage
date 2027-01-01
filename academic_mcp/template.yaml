@@ -1,0 +1,40 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Private academic website tools (no publicly accessible endpoint)
+Parameters:
+  GitHubSecretArn:
+    Type: String
+    Default: ''
+    Description: Optional existing Secrets Manager ARN; blank disables staging.
+Conditions:
+  StagingEnabled: !Not [!Equals [!Ref GitHubSecretArn, '']]
+Resources:
+  AcademicTools:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: lambda/
+      Handler: app.lambda_handler
+      Runtime: python3.12
+      MemorySize: 128
+      Timeout: 60
+      Environment:
+        Variables:
+          GITHUB_SECRET_ARN: !Ref GitHubSecretArn
+      Policies:
+        - !If
+          - StagingEnabled
+          - Statement:
+              - Effect: Allow
+                Action: secretsmanager:GetSecretValue
+                Resource: !Ref GitHubSecretArn
+          - !Ref AWS::NoValue
+  AcademicLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${AcademicTools}
+      RetentionInDays: 14
+Outputs:
+  FunctionName:
+    Value: !Ref AcademicTools
+  FunctionArn:
+    Value: !GetAtt AcademicTools.Arn
