@@ -4,19 +4,19 @@
         "scholarStats": [
             {
                 "label": "Citations",
-                "value": "998"
+                "value": "1428"
             },
             {
                 "label": "h-index",
-                "value": "13"
+                "value": "14"
             },
             {
                 "label": "i10-index",
-                "value": "15"
+                "value": "18"
             }
         ],
-        "statsUpdated": "August 2026",
-        "statsUpdatedAt": "2026-08-01T09:56:57.747Z"
+        "statsUpdated": "January 2027",
+        "statsUpdatedAt": "2027-01-01T22:00:24.727Z"
     },
     "interests": [
         "Cosmic Microwave Background polarization",
