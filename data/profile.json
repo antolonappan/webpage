@@ -1,0 +1,66 @@
+{
+    "role": "Postdoctoral Research Fellow, University of California, San Diego",
+    "themes": [
+        {
+            "title": "Cosmic birefringence",
+            "text": "Does the polarization of the CMB rotate on its way to us? I build estimators and calibration tests that separate a real rotation from an error in the angle of the detectors.",
+            "papers": ["2612.13768", "2609.09149", "2504.13154"]
+        },
+        {
+            "title": "Lensing, delensing and inflation",
+            "text": "Gravitational lensing can hide the B-modes that inflation may have left behind. I reconstruct the lensing and remove it, in forecasts for LiteBIRD and the Simons Observatory.",
+            "papers": ["2312.05184", "2312.05194", "2405.01621"]
+        },
+        {
+            "title": "Machine learning on the sphere",
+            "text": "I train neural networks that read full maps of the sky, to measure primordial gravitational waves directly, and test where those networks can and cannot be trusted.",
+            "papers": ["2611.24939"]
+        }
+    ],
+    "career": [
+        { "when": "2017 to 2018", "what": "Junior Research Fellow", "where": "Presidency University, India" },
+        { "when": "2018 to 2022", "what": "PhD, cum laude", "where": "SISSA, Italy, with Carlo Baccigalupi" },
+        { "when": "2022", "what": "Visiting Research Fellow", "where": "Kavli IPMU, University of Tokyo" },
+        { "when": "2022 to 2024", "what": "Postdoctoral Fellow", "where": "University of Rome Tor Vergata, with Nicola Vittorio" },
+        { "when": "2024 to now", "what": "Postdoctoral Fellow", "where": "UC San Diego, with Brian Keating" }
+    ],
+    "record": [
+        {
+            "title": "Grants and awards",
+            "items": [
+                { "text": "NERSC AI4Sci award, 2,000 GPU hours", "note": "Inflationary B-mode detection and measurement for the Simons Observatory using spherical convolutional neural networks" },
+                { "text": "NERSC AI4Sci award, 10,000 CPU hours", "note": "Hybrid classical-neural foreground cleaning for next-generation CMB polarization experiments" },
+                { "text": "Marie Skłodowska-Curie Research and Innovation Staff Exchange", "note": "European Union Horizon 2020" },
+                { "text": "Junior Research Fellowship, 2017", "note": "Department of Science and Technology, Government of India" }
+            ]
+        },
+        {
+            "title": "Selected invited talks",
+            "items": [
+                { "text": "Testing parity-violating physics with the CMB", "note": "University of Southern California, USA" },
+                { "text": "Cosmic birefringence and Simons Observatory calibration", "note": "University of Milan, Italy" },
+                { "text": "Combining CMB-S4 and LiteBIRD to improve sensitivity to cosmic inflation", "note": "Kavli IPMU, University of Tokyo, Japan" },
+                { "text": "Gravitational lensing of the CMB: the scope of LiteBIRD", "note": "University of Rome Tor Vergata, Italy" },
+                { "text": "Multitracer delensing strategy for LiteBIRD", "note": "CMB-Bharat seminar, India" }
+            ]
+        },
+        {
+            "title": "Leadership and service",
+            "items": [
+                { "text": "Remote Observation Coordinator, Simons Observatory", "note": "Three small aperture telescopes and one large aperture telescope" },
+                { "text": "Builders Status Panel, Simons Observatory" },
+                { "text": "Junior Member Organization, Simons Observatory" },
+                { "text": "Physics area representative, SISSA Students Council" },
+                { "text": "Referee", "note": "Physical Review Letters, Physical Review D, Astronomy & Astrophysics, JCAP" }
+            ]
+        },
+        {
+            "title": "Collaborations",
+            "items": [
+                { "text": "CMB experiments", "note": "POLARBEAR, Simons Array, Simons Observatory, LiteBIRD, CMB-S4" },
+                { "text": "Gravitational waves", "note": "LISA" },
+                { "text": "Cosmology and AI", "note": "CosmoVerse, CMBAgent" }
+            ]
+        }
+    ]
+}

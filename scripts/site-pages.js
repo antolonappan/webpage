@@ -1,5 +1,6 @@
-// Templates for the home, publications and tutorials pages.
-// Papers come from data/research, tutorials from data/tutorials/tutorials.json.
+// Templates for the home, publications, research, tutorials and contact pages.
+// Papers come from data/research, tutorials from data/tutorials/tutorials.json,
+// positions, awards, talks and service from data/profile.json.
 
 const topics = [
     { key: "birefringence", label: "Cosmic birefringence", test: /birefringence/i },
@@ -18,17 +19,19 @@ const paperTopics = (paper) => {
 const paperYear = (paper) => Number((String(paper.date).match(/\d{4}/) || String(paper.published).match(/\d{4}/) || [0])[0]);
 
 // Long author lists are already cut short in generated.json and end in "et al."
-const shortAuthors = (authors) => (authors.length <= 6
-    ? authors.join(", ")
-    : `${authors.slice(0, 3).join(", ")} et al.`);
+const isMe = (name) => /Lonappan/.test(name);
+const isFirstAuthor = (paper) => isMe(paper.authors[0] || "");
+const shortAuthors = (authors) => (authors.length <= 6 ? authors : [...authors.slice(0, 3), "et al."]);
 
 const firstSentences = (text) => `${text.split(". ").slice(0, 2).join(". ").replace(/\.$/, "").replace(/--/g, "–")}.`;
 
-const createSitePages = ({ papers, about, profile, contacts, tutorials, escapeHtml, escapeAttribute, renderLatexText, plainText, pictureMarkup, iconSvg, codeMarkup, figureMarkup, paperId, paperSearchText }) => {
+const createSitePages = ({ papers, about, person, profile, contacts, tutorials, escapeHtml, escapeAttribute, renderLatexText, plainText, pictureMarkup, iconSvg, codeMarkup, figureMarkup, paperId, paperSearchText }) => {
     const ext = "target=\"_blank\" rel=\"noopener noreferrer\"";
     const link = (href, label, className = "") => (href ? `<a${className ? ` class="${className}"` : ""} href="${escapeAttribute(href)}" ${ext}>${escapeHtml(label)}</a>` : "");
     const byId = new Map(papers.map((paper) => [paper.arxivId, paper]));
     const cite = (id, text) => (byId.has(id) ? link(byId.get(id).arxivUrl, text) : "");
+
+    const authorList = (authors) => authors.map((name) => (isMe(name) ? `<strong>${escapeHtml(name)}</strong>` : escapeHtml(name))).join(", ").replace(/, et al\.$/, " et al.");
 
     const paperLinks = (paper) => [
         link(paper.arxivUrl, "arXiv"),
@@ -57,9 +60,9 @@ const createSitePages = ({ papers, about, profile, contacts, tutorials, escapeHt
         return `
                 <article data-detail="${escapeAttribute(paper.arxivId)}"${index ? " hidden" : ""}${figure ? "" : " class=\"no-figure\""}>
                     <div>
-                        <p class="detail-meta">${index === 0 ? "Latest paper. " : ""}${escapeHtml([paper.venue || "arXiv", paper.date].filter(Boolean).join(", "))}</p>
+                        <p class="detail-meta">${index === 0 ? "Latest paper. " : ""}${escapeHtml([paper.venue || "arXiv", paper.date].filter(Boolean).join(", "))}${isFirstAuthor(paper) ? ". First author" : ""}</p>
                         <h3>${renderLatexText(paper.title)}</h3>
-                        ${paper.authors.length ? `<p class="authors">${escapeHtml(shortAuthors(paper.authors))}</p>` : ""}
+                        ${paper.authors.length ? `<p class="authors">${authorList(shortAuthors(paper.authors))}</p>` : ""}
                         <p>${renderLatexText(firstSentences(paper.description))}</p>
                         <p class="links">${paperLinks(paper)}</p>
                     </div>
@@ -126,6 +129,58 @@ const createSitePages = ({ papers, about, profile, contacts, tutorials, escapeHt
         }
     ];
 
+    // ---- Positions, oldest to newest ----
+    const career = `<ol class="career" style="--stops:${person.career.length}" aria-label="Positions">
+                ${person.career.map((stop) => `<li><span>${escapeHtml(stop.when)}</span><strong>${escapeHtml(stop.what)}</strong><span>${escapeHtml(stop.where)}</span></li>`).join("")}
+            </ol>`;
+
+    const software = papers.flatMap((paper) => (paper.code || []).map((code) => ({ ...code, paper })));
+    const research = `
+        <section class="page-head" aria-labelledby="page-title">
+            <div>
+                <h1 id="page-title">Research</h1>
+                <p>I develop the methods that turn faint patterns in the microwave sky into tests of fundamental physics, and carry them through to real data.</p>
+            </div>
+            <p class="head-cv"><a class="button" href="/assets/files/Anto.pdf">Read my CV</a></p>
+        </section>
+        <section class="themes" aria-label="Research themes">
+            ${person.themes.map((theme) => `<article>
+                <h2>${escapeHtml(theme.title)}</h2>
+                <p>${escapeHtml(theme.text)}</p>
+                <ul>${theme.papers.filter((id) => byId.has(id)).map((id) => `<li><a href="/publications/#${escapeAttribute(paperId(id))}">${renderLatexText(byId.get(id).title)}</a></li>`).join("")}</ul>
+            </article>`).join("")}
+        </section>
+        <section class="path" aria-labelledby="path-title">
+            <h2 id="path-title">How I got here</h2>
+            <div>
+                <p>${escapeHtml(about.section3)}</p>
+                <p>${escapeHtml(about.section4)}</p>
+            </div>
+            ${career}
+        </section>
+        <section class="record" aria-label="Awards, talks and service">
+            ${person.record.map((group) => `<div>
+                <h2>${escapeHtml(group.title)}</h2>
+                <ul>${group.items.map((item) => `<li><strong>${escapeHtml(item.text)}</strong>${item.note ? `<span>${escapeHtml(item.note)}</span>` : ""}</li>`).join("")}</ul>
+            </div>`).join("")}
+        </section>
+        <section class="software" aria-labelledby="software-title">
+            <h2 id="software-title">Public code</h2>
+            <ul>
+                ${software.map((code) => `<li><a href="${escapeAttribute(code.url)}" ${ext}>${escapeHtml(code.label)}</a><p>${escapeHtml(code.description || "")}</p></li>`).join("")}
+            </ul>
+        </section>
+${contactBand}`;
+
+    const contact = `
+        <section class="page-head" aria-labelledby="page-title">
+            <div>
+                <h1 id="page-title">Contact</h1>
+                <p>${escapeHtml(person.role)}</p>
+            </div>
+        </section>
+${contactBand}`;
+
     const home = `
         <section class="hero" aria-labelledby="page-title">
             <div class="sky-view" data-sky>
@@ -135,6 +190,7 @@ const createSitePages = ({ papers, about, profile, contacts, tutorials, escapeHt
                         ${pictureMarkup({ src: "assets/images/anto.jpg", alt: "Anto Idicherian Lonappan", loading: "", width: "1060", height: "1200", fetchpriority: "high" })}
                     </div>
                     <h1 id="page-title">Anto Idicherian Lonappan</h1>
+                    <p class="hero-role">${escapeHtml(person.role)}</p>
                     <p class="typed" data-typed>I study the oldest light in the universe, looking for new physics in the way it is polarized.</p>
                     <p class="hero-actions">
                         <a class="button" href="#papers">See my papers</a>
@@ -182,10 +238,11 @@ const createSitePages = ({ papers, about, profile, contacts, tutorials, escapeHt
             <div>
                 <p>${escapeHtml(about.section1)}</p>
                 <p>${escapeHtml(about.section2)}</p>
-                <p><a href="/research/">How I got here</a></p>
+                <p class="links"><a href="/research/">Research and experience</a><a href="/assets/files/Anto.pdf">CV (PDF)</a></p>
             </div>
             <div>${stats}
             </div>
+            ${career}
         </section>
 
         <section class="tutorials" aria-labelledby="tutorials-title">
@@ -213,6 +270,7 @@ ${contactBand}`;
             <div class="list-tools">
                 <label for="paper-search">Search papers</label>
                 <input id="paper-search" type="search" placeholder="Title, topic, author or arXiv number" autocomplete="off">
+                <label class="check"><input type="checkbox" id="first-author"> First author only</label>
                 <p data-count aria-live="polite">${papers.length} papers</p>
             </div>
             ${listYears.map((year) => `
@@ -221,11 +279,11 @@ ${contactBand}`;
                 <div>${papers.filter((paper) => paperYear(paper) === year).map((paper) => {
         const figure = paper.figures && paper.figures[0];
         return `
-                    <article class="entry" id="${escapeAttribute(paperId(paper.arxivId))}" data-entry="${escapeAttribute(paper.arxivId)}" data-topics="${paperTopics(paper).join(" ")}" data-search="${escapeAttribute(paperSearchText(paper))}" tabindex="-1">
+                    <article class="entry" id="${escapeAttribute(paperId(paper.arxivId))}" data-entry="${escapeAttribute(paper.arxivId)}" data-topics="${paperTopics(paper).join(" ")}"${isFirstAuthor(paper) ? " data-first" : ""} data-search="${escapeAttribute(paperSearchText(paper))}" tabindex="-1">
                         <div>
                             <h3><a href="${escapeAttribute(paper.arxivUrl)}" ${ext}>${renderLatexText(paper.title)}</a></h3>
-                            ${paper.authors.length ? `<p class="authors">${escapeHtml(paper.authors.join(", "))}</p>` : ""}
-                            <p class="entry-meta">${escapeHtml([paper.venue, paper.date, `arXiv:${paper.arxivId}`].filter(Boolean).join(", "))}</p>
+                            ${paper.authors.length ? `<p class="authors">${authorList(paper.authors)}</p>` : ""}
+                            <p class="entry-meta">${escapeHtml([paper.venue, paper.date, `arXiv:${paper.arxivId}`].filter(Boolean).join(", "))}${isFirstAuthor(paper) ? ". <b>First author</b>" : ""}</p>
                             <p class="links">${paperLinks(paper)}</p>
                             ${paper.description ? `<details class="publication-details">
                                 <summary>Abstract${figure ? " and figures" : ""}</summary>
@@ -254,7 +312,7 @@ ${contactBand}`;
         </section>
 ${contactBand}`;
 
-    return { home, publications, tutorialIndex };
+    return { home, publications, research, contact, tutorialIndex };
 };
 
 module.exports = { createSitePages };

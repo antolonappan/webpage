@@ -1,4 +1,4 @@
-// Home, publications and tutorials pages. Each part runs only where its markup exists.
+// The redesigned pages. Each part runs only where its markup exists.
 (() => {
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const TAU = Math.PI * 2;
@@ -386,11 +386,12 @@
     const spots = [...map.querySelectorAll(".spot")];
     const count = document.querySelector("[data-count]");
     const none = document.querySelector("[data-none]");
+    const firstAuthor = document.getElementById("first-author");
     let lane = "";
     const apply = () => {
       const query = search.value.trim().toLowerCase();
       entries.forEach((entry) => {
-        entry.hidden = !((!lane || entry.dataset.topics.split(" ").includes(lane)) && (!query || entry.dataset.search.includes(query)));
+        entry.hidden = !((!firstAuthor.checked || "first" in entry.dataset) && (!lane || entry.dataset.topics.split(" ").includes(lane)) && (!query || entry.dataset.search.includes(query)));
       });
       yearGroups.forEach((group) => { group.hidden = !group.querySelector("[data-entry]:not([hidden])"); });
       const total = entries.filter((entry) => !entry.hidden).length;
@@ -404,6 +405,7 @@
       });
     };
     search.addEventListener("input", apply);
+    firstAuthor.addEventListener("change", apply);
     laneButtons.forEach((button) => button.addEventListener("click", () => {
       lane = lane === button.dataset.lane ? "" : button.dataset.lane;
       apply();
@@ -413,6 +415,7 @@
       if (entry.hidden) {
         lane = "";
         search.value = "";
+        firstAuthor.checked = false;
         apply();
       }
       spots.forEach((other) => other.classList.toggle("is-on", other.dataset.paperId === spot.dataset.paperId));

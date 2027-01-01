@@ -824,6 +824,7 @@ const tutorials = require(path.join(rootDir, "data/tutorials/tutorials.json")).m
 const sitePages = createSitePages({
     papers,
     about,
+    person: require(path.join(rootDir, "data/profile.json")),
     profile: config.profile,
     contacts,
     tutorials,
@@ -864,7 +865,8 @@ const outputPages = [
         activeKey: "research",
         title: "Research | Anto Idicherian Lonappan",
         description: "Research interests and profile for Anto Idicherian Lonappan: CMB polarization, gravitational lensing, cosmic birefringence, delensing, and observational cosmology.",
-        content: researchContent
+        full: true,
+        content: sitePages.research
     },
     {
         output: "tutorial/index.html",
@@ -890,7 +892,8 @@ const outputPages = [
         activeKey: "contact",
         title: "Contact | Anto Idicherian Lonappan",
         description: "Contact information for Anto Idicherian Lonappan, including academic email, Google Scholar, GitHub, LinkedIn, Instagram, and Bluesky.",
-        content: contactContent
+        full: true,
+        content: sitePages.contact
     }
 ];
 
