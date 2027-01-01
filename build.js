@@ -3,6 +3,7 @@ const path = require("path");
 const { execFileSync } = require("child_process");
 const katex = require("katex");
 const { createTutorialRenderer, labelId } = require("./scripts/tutorial-renderer");
+const { createSitePages } = require("./scripts/site-pages");
 
 const outDir = __dirname;
 const rootDir = __dirname;
@@ -367,31 +368,6 @@ const paperMarkup = papers.map((paper, index) => {
                     </article>`;
 }).join("");
 
-const latestFigure = latestPaper.figures && latestPaper.figures[0];
-const bannerFigure = latestPaper.figures && (latestPaper.figures[2] || latestPaper.figures[0]);
-
-const latestMarkup = `
-                <section class="feature-panel" aria-labelledby="latest-title">
-                    <div>
-                        <p class="section-kicker">Latest Work</p>
-                        <h2 id="latest-title">${renderLatexText(latestPaper.title)}</h2>
-                        <p>${renderLatexText(latestPaper.description.split(". ").slice(0, 2).join(". "))}.</p>
-                        <div class="feature-links">
-                            ${linkMarkup(latestPaper.arxivUrl, "Read on arXiv", "theme-button")}
-                            ${linkMarkup(latestPaper.pdfUrl, "PDF", "theme-button")}
-                            ${latestPaper.code && latestPaper.code[0] ? linkMarkup(latestPaper.code[0].url, "Associated Code", "theme-button theme-button-code") : ""}
-                        </div>
-                    </div>
-                    ${latestFigure ? `
-                    <figure>
-                        ${pictureMarkup({
-                            src: latestFigure.src,
-                            alt: latestFigure.alt || latestPaper.title
-                        })}
-                        <figcaption>${renderLatexText(latestFigure.caption)}</figcaption>
-                    </figure>` : ""}
-                </section>`;
-
 const sidebarLinksMarkup = contacts.map((contact) => `
                     <a href="${escapeAttribute(contact.href)}" ${contact.kind === "email" ? "" : "target=\"_blank\" rel=\"noopener noreferrer\""}>
                         ${iconSvg(contact.kind)}
@@ -535,7 +511,7 @@ const renderBanner = () => `
         })}
     </div>`;
 
-const renderPage = ({ title, description, pathName, activeKey, content }) => `<!DOCTYPE html>
+const renderPage = ({ title, description, pathName, activeKey, content, full = false }) => `<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
@@ -546,10 +522,14 @@ const renderPage = ({ title, description, pathName, activeKey, content }) => `<!
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="theme-color" content="${THEME_COLOR}">
     <link rel="canonical" href="${pageUrl(pathName)}">
-    <link rel="preload" as="image" href="/assets/images/cmb.jpg">
+${full ? "" : `    <link rel="preload" as="image" href="/assets/images/cmb.jpg">
     <link rel="preload" as="image" href="/assets/images/anto.jpg">
+`}    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..700&amp;family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&amp;family=Special+Elite&amp;display=swap">
     <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
     <link rel="stylesheet" href="/assets/css/styles.css">
+    <link rel="stylesheet" href="/assets/css/site.css">
     <link rel="icon" href="/favicon/favicon.ico">
     <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
@@ -564,7 +544,7 @@ const renderPage = ({ title, description, pathName, activeKey, content }) => `<!
     <meta name="twitter:image" content="${SITE_URL}/assets/images/cmb.jpg">
     <script type="application/ld+json">${JSON.stringify(structuredData).replace(/</g, "\\u003c")}</script>
 </head>
-<body>
+<body class="${full ? "site" : "classic"}">
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header" id="top">
@@ -574,40 +554,26 @@ ${renderNav(activeKey)}
         </nav>
     </header>
 
-${renderBanner()}
+${full ? `    <main id="main">${content}
+    </main>` : `${renderBanner()}
 
     <main id="main" class="page-shell">
 ${renderSidebar()}
         <div class="content-column">
 ${content}
         </div>
-    </main>
+    </main>`}
 
     <footer class="site-footer">
         <p>© ${new Date().getUTCFullYear()} Anto Idicherian Lonappan</p>
         <a href="#top">Back to top</a>
     </footer>
 
-    <script src="/assets/js/app.js" defer></script>
+    <script src="/assets/js/app.js" defer></script>${full ? `
+    <script src="/assets/js/site.js" defer></script>` : ""}
 </body>
 </html>
 `;
-
-const homeContent = `
-            <section class="content-section intro-section" aria-labelledby="about-title">
-                <p class="section-kicker">About</p>
-                <h2 id="about-title">Cosmology from weak signals in the microwave sky.</h2>
-                <p class="lead">I work on the faint signals hidden in CMB polarization maps, building analysis methods that help turn precision sky measurements into tests of fundamental physics.</p>
-                <div class="profile-copy">
-                    <p>${escapeHtml(about.section1)}</p>
-                    <p>${escapeHtml(about.section2)}</p>
-                </div>
-            </section>
-            <section class="content-section home-latest-section" aria-labelledby="home-latest-title">
-                <p class="section-kicker">Recent Paper</p>
-                <h2 id="home-latest-title">Latest publication</h2>
-                ${latestMarkup}
-            </section>`;
 
 const publicationsContent = `
             <section class="content-section publication-section" aria-labelledby="publications-title">
@@ -727,58 +693,12 @@ const cmbChapterNavMarkup = cmbTutorialChapters.map((chapter) => `
                             <small>${escapeHtml(plainText(chapter.sectionTitle))}</small>
                         </a>`).join("");
 
-const cmbChapterPager = (chapter) => {
-    const previous = cmbTutorialChapters[chapter.index - 1];
-    const next = cmbTutorialChapters[chapter.index + 1];
-
-    return `
-                    <nav class="tutorial-pager" aria-label="CMB tutorial chapter navigation">
-                        ${previous ? `
-                        <a href="${escapeAttribute(previous.pathName)}">
-                            <span>Previous</span>
-                            <strong>${escapeHtml(previous.label)}</strong>
-                        </a>` : `
-                        <a href="${CMB_BASE_URL}">
-                            <span>Contents</span>
-                            <strong>CMB tutorial</strong>
-                        </a>`}
-                        ${next ? `
-                        <a href="${escapeAttribute(next.pathName)}">
-                            <span>Next</span>
-                            <strong>${escapeHtml(next.label)}</strong>
-                        </a>` : `
-                        <a href="${CMB_BASE_URL}">
-                            <span>Back to</span>
-                            <strong>Contents</strong>
-                        </a>`}
-                    </nav>`;
-};
-
-const cmbChapterContent = (chapter) => {
-    const rendered = tutorialRenderer.renderBlocks(chapter.source).html;
-    const isFinalChapter = chapter.index === cmbTutorialChapters.length - 1;
-
-    return `
-            <section class="content-section tutorial-reader-section tutorial-chapter-page" aria-label="${escapeAttribute(chapter.label)}">
-                <div class="tutorial-chapter-heading">
-                    <span>Tutorial / CMB / ${escapeHtml(chapter.label)}</span>
-                    <a href="${CMB_BASE_URL}">Contents</a>
-                </div>
-                <article class="tutorial-chapter" id="${escapeAttribute(chapter.slug)}">
-${rendered}
-${isFinalChapter ? cmbNotebookDownloadPanel : ""}
-                </article>
-                ${cmbChapterPager(chapter)}
-            </section>`;
-};
-
 const cmbChapterPages = cmbTutorialChapters.map((chapter) => ({
     output: chapter.output,
     pathName: chapter.pathName,
     activeKey: "tutorial",
     title: `${plainText(chapter.sectionTitle)} | CMB Tutorial | Anto Idicherian Lonappan`,
-    description: `${plainText(chapter.sectionTitle)} in the CMB tutorial by Anto Idicherian Lonappan, with copyable Python code and rendered equations.`,
-    content: cmbChapterContent(chapter)
+    description: `${plainText(chapter.sectionTitle)} in the CMB tutorial by Anto Idicherian Lonappan, with copyable Python code and rendered equations.`
 }));
 
 const tutorialIndexContent = `
@@ -849,6 +769,32 @@ const cmbTutorialContent = `
                 </div>
             </section>`;
 
+// A new tutorial is one more entry in tutorials.json, with its chapters as { label, pathName }.
+const tutorials = require(path.join(rootDir, "data/tutorials/tutorials.json")).map((tutorial) => ({
+    ...tutorial,
+    chapters: tutorial.slug === "cmb" ? cmbTutorialChapters : tutorial.chapters || []
+}));
+const cmbTutorial = tutorials.find((tutorial) => tutorial.slug === "cmb");
+
+const sitePages = createSitePages({
+    papers,
+    about,
+    person: require(path.join(rootDir, "data/profile.json")),
+    profile: config.profile,
+    contacts,
+    tutorials,
+    escapeHtml,
+    escapeAttribute,
+    renderLatexText,
+    plainText,
+    pictureMarkup,
+    iconSvg,
+    codeMarkup,
+    figureMarkup,
+    paperId,
+    paperSearchText
+});
+
 const outputPages = [
     {
         output: "index.html",
@@ -856,7 +802,8 @@ const outputPages = [
         activeKey: "home",
         title: SITE_TITLE,
         description: SITE_DESCRIPTION,
-        content: homeContent
+        full: true,
+        content: sitePages.home
     },
     {
         output: "publications/index.html",
@@ -864,7 +811,8 @@ const outputPages = [
         activeKey: "publications",
         title: "Publications | Anto Idicherian Lonappan",
         description: "Selected publications by Anto Idicherian Lonappan, with arXiv links, abstracts, figures, DOI records, and associated code repositories.",
-        content: publicationsContent
+        full: true,
+        content: sitePages.publications
     },
     {
         output: "research/index.html",
@@ -872,7 +820,8 @@ const outputPages = [
         activeKey: "research",
         title: "Research | Anto Idicherian Lonappan",
         description: "Research interests and profile for Anto Idicherian Lonappan: CMB polarization, gravitational lensing, cosmic birefringence, delensing, and observational cosmology.",
-        content: researchContent
+        full: true,
+        content: sitePages.research
     },
     {
         output: "tutorial/index.html",
@@ -880,7 +829,8 @@ const outputPages = [
         activeKey: "tutorial",
         title: "Tutorial | Anto Idicherian Lonappan",
         description: "Computational CMB cosmology tutorials and companion notebooks by Anto Idicherian Lonappan.",
-        content: tutorialIndexContent
+        full: true,
+        content: sitePages.tutorialIndex
     },
     {
         output: "tutorial/cmb/index.html",
@@ -888,16 +838,26 @@ const outputPages = [
         activeKey: "tutorial",
         title: "CMB Tutorial | Anto Idicherian Lonappan",
         description: "A CMB tutorial from first principles to power spectra, lensing, tensor modes, and CAMB validation with copyable Python code blocks.",
-        content: cmbTutorialContent
+        full: true,
+        content: sitePages.tutorialHome(cmbTutorial)
     },
-    ...cmbChapterPages,
+    ...cmbChapterPages.map((page, index) => ({
+        ...page,
+        full: true,
+        content: sitePages.chapterPage({
+            tutorial: cmbTutorial,
+            index,
+            html: tutorialRenderer.renderBlocks(cmbTutorialChapters[index].source).html
+        })
+    })),
     {
         output: "contact/index.html",
         pathName: "/contact/",
         activeKey: "contact",
         title: "Contact | Anto Idicherian Lonappan",
         description: "Contact information for Anto Idicherian Lonappan, including academic email, Google Scholar, GitHub, LinkedIn, Instagram, and Bluesky.",
-        content: contactContent
+        full: true,
+        content: sitePages.contact
     }
 ];
 
@@ -2381,6 +2341,8 @@ const main = () => {
     }
     write(path.join(assetsDir, "css/styles.css"), css);
     write(path.join(assetsDir, "js/app.js"), js);
+    write(path.join(assetsDir, "css/site.css"), fs.readFileSync(path.join(rootDir, "src/site.css"), "utf8"));
+    write(path.join(assetsDir, "js/site.js"), fs.readFileSync(path.join(rootDir, "src/site.js"), "utf8"));
 
     outputPages.forEach((page) => {
         write(path.join(outDir, page.output), renderPage(page));

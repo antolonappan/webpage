@@ -1,6 +1,89 @@
 {
-    "generatedAt": "2026-12-01T09:28:53.880Z",
+    "generatedAt": "2027-01-01T22:00:24.342Z",
     "papers": [
+        {
+            "arxivId": "2612.13768",
+            "arxivVersion": "2612.13768v1",
+            "title": "Polarization Calibration Tensions in Cosmic Birefringence Measurements Using the CMB",
+            "description": "Cosmic birefringence has been reported with a statistical significance of $4.8σ$ in a joint ACT and Planck analysis that calibrates Planck with Galactic dust and ACT with an optics model. In this work, instead of using Galactic dust, we transfer the ACT instrument calibration to Planck through cross-spectra that isolate the polarization-angle calibration offset between the two instruments, separate from any uniform cosmic rotation. Our calibration method agrees with the previous joint analysis on the relative angles of all 19 maps, but calibrating Planck with ACT gives $β_{\\rm Planck}=0.05^\\circ\\pm0.12^\\circ$. Calibrating Planck separately with the ACT 90-GHz and 150-GHz channels gives birefringence angles that differ at 2.6$σ$. The current evidence for cosmic birefringence is limited by the methods and uncertainty of polarization angle calibration.",
+            "authors": [
+                "Anto I. Lonappan",
+                "Brian Keating",
+                "Kam Arnold"
+            ],
+            "published": "2026-12-02T00:41:37Z",
+            "updated": "2026-12-02T00:41:37Z",
+            "date": "Dec 2026",
+            "doi": "",
+            "doiUrl": "",
+            "arxivUrl": "https://arxiv.org/abs/2612.13768v1",
+            "pdfUrl": "https://arxiv.org/pdf/2612.13768v1",
+            "htmlUrl": "https://arxiv.org/html/2612.13768v1",
+            "figures": [
+                {
+                    "src": "/assets/research/2612.13768/figure-1.svg",
+                    "sourceUrl": "https://arxiv.org/html/2612.13768v1/routes.svg",
+                    "caption": "Figure 1: Two routes to an absolute polarization angle on the measured calibration network of 5 ACT bands (red) and 14 Planck maps (teal). (a) The MK solution fixes the Planck angles with Galactic dust and constrains ACT with its optics-model prior. (b) This work: the only absolute input is the ACT optics model. Lines are the 137 birefringence-blind pair measurements $\\Delta\\alpha_{ij}$ , colored by spectrum block, with width and opacity increasing with precision. The ACT $\\times$ Planck pair difference measurements carry the ACT calibration to Planck , where the CMB total rotations of the 100- and 143-GHz maps (outlined) give $\\beta_{\\rm Planck}$ .",
+                    "alt": "Paper figure"
+                },
+                {
+                    "src": "/assets/research/2612.13768/figure-2.svg",
+                    "sourceUrl": "https://arxiv.org/html/2612.13768v1/gauge.svg",
+                    "caption": "Figure 2: Relative polarization angles of the 19 maps from the differential network (squares) and the MK posterior (circles), referenced to ACT PA6 f150 (left) and Planck 143A (right); shading marks ACT channels. Significances quoted in the text use the shared-data covariance of Eq. ( 5 ), not the quadrature sum of the plotted errors. The full-network statistic, $\\chi^{2}=19.1/18$ , is gauge invariant.",
+                    "alt": "Paper figure"
+                },
+                {
+                    "src": "/assets/research/2612.13768/figure-3.svg",
+                    "sourceUrl": "https://arxiv.org/html/2612.13768v1/beta.svg",
+                    "caption": "Figure 3: Birefringence angle from the MK joint posterior, from ACT with its optics-model prior, and from Planck calibrated via all ACT channels, the ACT 90 + 220 GHz channels, or the ACT 150 + 220 GHz channels. Only the ACT maps and their prior change between the Planck rows. Error bars are $1\\sigma$ and add the statistical and calibration uncertainties in quadrature; the MK error marginalizes over its calibration priors. The 90- and 150-GHz routes differ at $2.60\\sigma$ .",
+                    "alt": "Paper figure"
+                }
+            ],
+            "venue": ""
+        },
+        {
+            "arxivId": "2611.24939",
+            "arxivVersion": "2611.24939v1",
+            "title": "Map-Level Inference of Primordial Gravitational Waves from the CMB with Spherical Neural Networks",
+            "description": "We train a spherical graph convolutional network to infer the tensor-to-scalar ratio $r$ directly from multifrequency cosmic microwave background (CMB) $B$-mode maps on the cut sky. We test the network on simulations of a generic ground-based experiment including lensed CMB, inhomogeneous noise, and stochastic Galactic dust and synchrotron emission. We compare the network with a multifrequency bandpower likelihood built from the same 20,000 simulations used to train it. Working directly on the maps, with no power-spectrum estimation or component separation, the network reduces the root-mean-square error on $r$ by a factor of 1.3 and gives well-calibrated 68% intervals 1.2 times narrower than the likelihood with the same prior. Saliency maps show that the network learns to favor the deepest regions of the sky and the cleanest frequency channels without being given the survey depth. Both approaches are tied to the foreground model they are built on: the network generalizes to some alternative foreground models without retraining, but not to a three-dimensional dust model with line-of-sight variations. The network can be extended to marginalize over foreground models by training on a broad family, making direct map-level neural inference a promising route to $r$ for future $B$-mode analyses.",
+            "authors": [
+                "Anto I. Lonappan",
+                "Adrian E. Bayer",
+                "Brian Keating",
+                "Kam Arnold",
+                "Giuseppe Puglisi",
+                "Ethan O. Nadler"
+            ],
+            "published": "2026-11-18T18:59:32Z",
+            "updated": "2026-11-18T18:59:32Z",
+            "date": "Nov 2026",
+            "doi": "",
+            "doiUrl": "",
+            "arxivUrl": "https://arxiv.org/abs/2611.24939v1",
+            "pdfUrl": "https://arxiv.org/pdf/2611.24939v1",
+            "htmlUrl": "https://arxiv.org/html/2611.24939v1",
+            "figures": [
+                {
+                    "src": "/assets/research/2611.24939/figure-1.svg",
+                    "sourceUrl": "https://arxiv.org/html/2611.24939v1/schematic.svg",
+                    "caption": "Figure 1: Simulation pipeline. The lensed CMB (top) and the inhomogeneous instrumental noise (middle) are combined in $Q/U$ at each frequency and passed through the cut-sky operator $\\mathcal{P}$ (dashed frame): NaMaster pure- $B$ purification, the harmonic window $30\\leq\\ell\\leq 300$ , synthesis of the scalar $B$ map at $N_{\\rm side}=128$ , the binary survey mask and the zero padding required by graph pooling. This gives the NOFG input. The d11+s6 foreground $Q/U$ (orange) passes through the identical operator, and the processed foreground $B$ maps are added to the NOFG maps to give the FG input.",
+                    "alt": "Paper figure"
+                },
+                {
+                    "src": "/assets/research/2611.24939/figure-2.png",
+                    "sourceUrl": "https://arxiv.org/html/2611.24939v1/maps.png",
+                    "caption": "Figure 2: Matched NOFG (top) and FG (bottom) 145 GHz $B$ -mode maps of the same CMB and noise realization at $r=0.01$ , in a full-sky Mollweide projection in celestial coordinates. Dark grey marks the zero padding added for graph pooling; light grey is sky outside the graph. Note the different colour scales.",
+                    "alt": "Refer to caption"
+                },
+                {
+                    "src": "/assets/research/2611.24939/figure-3.png",
+                    "sourceUrl": "https://arxiv.org/html/2611.24939v1/network_architecture.png",
+                    "caption": "Figure 3: Network architecture. The six frequency maps of one FG realization (27 GHz at the back to 280 GHz in front) form a $99\\,328\\times 6$ input on the HEALPix graph. Four graph blocks of Chebyshev convolutions, ReLU and batch normalization, with learned pooling to $N_{\\rm side}=64$ , 32 and 16, extract spatial–spectral features; the spheres show the padded graph at each pooled resolution. Mean, variance and maximum pooling give a 192-dimensional summary, from which a dense head predicts the mean $\\mu$ and log variance of $r/0.01$ .",
+                    "alt": "Refer to caption"
+                }
+            ],
+            "venue": ""
+        },
         {
             "arxivId": "2609.09149",
             "arxivVersion": "2609.09149v1",

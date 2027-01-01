@@ -4,19 +4,19 @@
         "scholarStats": [
             {
                 "label": "Citations",
-                "value": "998"
+                "value": "1428"
             },
             {
                 "label": "h-index",
-                "value": "13"
+                "value": "14"
             },
             {
                 "label": "i10-index",
-                "value": "15"
+                "value": "18"
             }
         ],
-        "statsUpdated": "August 2026",
-        "statsUpdatedAt": "2026-08-01T09:56:57.747Z"
+        "statsUpdated": "January 2027",
+        "statsUpdatedAt": "2027-01-01T22:00:24.727Z"
     },
     "interests": [
         "Cosmic Microwave Background polarization",
@@ -28,6 +28,12 @@
     ],
     "defaultFigureLimit": 3,
     "papers": [
+        {
+            "arxivId": "2612.13768"
+        },
+        {
+            "arxivId": "2611.24939"
+        },
         {
             "arxivId": "2609.09149"
         },
@@ -67,7 +73,11 @@
             "arxivId": "2507.22618",
             "venue": "JCAP",
             "date": "Aug 2025",
-            "doi": "10.48550/arXiv.2507.22618"
+            "doi": "10.48550/arXiv.2507.22618",
+            "authors": [
+                "M. Ruiz-Granda",
+                "et al."
+            ]
         },
         {
             "arxivId": "2504.01669",
@@ -97,7 +107,11 @@
             "arxivId": "2312.05184",
             "venue": "JCAP",
             "date": "May 2024",
-            "doi": "10.1088/1475-7516/2024/06/009"
+            "doi": "10.1088/1475-7516/2024/06/009",
+            "authors": [
+                "A. I. Lonappan",
+                "et al."
+            ]
         },
         {
             "arxivId": "2312.05194",
@@ -110,6 +124,11 @@
                     "url": "https://github.com/antolonappan/s4bird",
                     "description": "Pipeline for LiteBIRD delensing forecasts, quadratic estimators, template delensing, pure B-mode calculations, and likelihood analysis."
                 }
+            ],
+            "authors": [
+                "T. Namikawa",
+                "A. I. Lonappan",
+                "et al."
             ]
         },
         {
