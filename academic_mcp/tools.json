@@ -1,0 +1,59 @@
+[
+  {
+    "name": "list_publications",
+    "description": "List selected papers currently configured on the website.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "find_new_publications",
+    "description": "Find recent arXiv papers not yet listed; candidates require review.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "description": "Number of candidates, 1\u201330"
+        }
+      },
+      "required": [
+        "limit"
+      ]
+    }
+  },
+  {
+    "name": "preview_publication",
+    "description": "Preview and verify an arXiv paper before staging.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "arxiv_id": {
+          "type": "string",
+          "description": "Unversioned modern arXiv ID"
+        }
+      },
+      "required": [
+        "arxiv_id"
+      ]
+    }
+  },
+  {
+    "name": "stage_publication",
+    "description": "After explicit user approval, dispatch a draft PR workflow; never publish.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "arxiv_id": {
+          "type": "string",
+          "description": "Unversioned modern arXiv ID"
+        }
+      },
+      "required": [
+        "arxiv_id"
+      ]
+    }
+  }
+]

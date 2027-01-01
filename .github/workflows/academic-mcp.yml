@@ -1,0 +1,69 @@
+name: Academic MCP — draft publication
+on:
+  workflow_dispatch:
+    inputs:
+      arxiv_id:
+        description: Unversioned modern arXiv identifier
+        required: true
+        type: string
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: academic-mcp-publication
+  cancel-in-progress: false
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate and stage publication
+        id: stage
+        env:
+          ARXIV_ID: ${{ inputs.arxiv_id }}
+        run: |
+          set +e
+          python3 academic_mcp/stage.py "$ARXIV_ID"
+          status=$?
+          set -e
+          if [ "$status" = 3 ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          elif [ "$status" = 0 ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            exit "$status"
+          fi
+      - name: Build and validate
+        if: steps.stage.outputs.changed == 'true'
+        run: |
+          npm ci
+          npm run sync:research
+          npm run build
+          npm run validate
+      - name: Create review branch and draft PR
+        if: steps.stage.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARXIV_ID: ${{ inputs.arxiv_id }}
+        run: |
+          branch="academic-mcp/paper-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$branch"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Draft publication: arXiv $ARXIV_ID"
+          gh auth setup-git
+          git push origin "$branch"
+          gh pr create --draft --base main --head "$branch" \
+            --title "Add research paper: arXiv $ARXIV_ID" \
+            --body "Review author identity, title, metadata, selected figures and figure reuse permissions. This workflow never merges or publishes to main."
