@@ -105,7 +105,7 @@
                - f * (1.7 * R2 / s2) * exp(-s2 / (R2 * 5.)); }
     vec3 at(vec2 p){ return (texture2D(sky, (bend(p) + drift) / 1640.).rgb - .5) * 6.07; }
     vec3 ramp(float t){
-      vec3 a = vec3(.16,.28,.78), b = vec3(.45,.70,.93), c = vec3(.96,.97,.96), d = vec3(1.,.74,.60), e = vec3(1.,.36,.22);
+      vec3 a = vec3(.16,.27,.42), b = vec3(.56,.67,.75), c = vec3(.96,.93,.85), d = vec3(.87,.69,.56), e = vec3(.62,.24,.20);
       return t < -.9 ? mix(a, b, clamp((t + 2.1) / 1.2, 0., 1.)) : t < 0. ? mix(b, c, (t + .9) / .9)
         : t < .9 ? mix(c, d, t / .9) : mix(d, e, clamp((t - .9) / 1.2, 0., 1.)); }
     void main(){
@@ -118,7 +118,7 @@
       vec2 v = p - mid; float c = cos(turn), s = sin(turn);
       vec2 w = vec2(c * v.x + s * v.y, c * v.y - s * v.x);
       float d = length(vec2(max(abs(w.x) - len, 0.), w.y));
-      col = mix(col, vec3(.047,.078,.27), 1. - smoothstep(.8, 1.6, d));
+      col = mix(col, vec3(.086,.125,.184), 1. - smoothstep(.8, 1.6, d));
       gl_FragColor = vec4(col, 1.);
     }`;
 
@@ -235,7 +235,7 @@
   if (path) {
     const ctx = path.getContext("2d");
     const stepItems = [...document.querySelectorAll("[data-steps] > li")];
-    const colour = { cold: "#1a2fb0", sky: "#cfe6f7", hot: "#ff5533", night: "#0c1445", rule: "#c9d3ee" };
+    const colour = { cold: "#1d3354", sky: "#ece3d0", hot: "#9e3d33", night: "#16202f", rule: "#d8cdb6" };
     const mix = (a, b, t) => a + (b - a) * t;
     const smooth = (a, b, x) => {
       const t = Math.max(0, Math.min(1, (x - a) / (b - a)));
@@ -266,7 +266,7 @@
       const y = (x, side) => base + side * h * (0.075 * (1 - smooth(w * 0.55, to, x) * 0.35) + 0.27 * near(x));
 
       // The well the mass makes.
-      [1.5, 1.08, 0.7].forEach((s, i) => oval(massX, base, w * 0.1 * s, h * 0.235 * s, 0, ["#f0f7fd", "#e0effa", colour.sky][i]));
+      [1.5, 1.08, 0.7].forEach((s, i) => oval(massX, base, w * 0.1 * s, h * 0.235 * s, 0, ["#f6f1e5", "#f1eadb", "#e9dfc9"][i]));
       galaxies.forEach(([a, b, s], i) => {
         const x = massX + a * r * 0.42, gy = base + b * r * 0.42, turn = a * 0.9 - 0.5 + clock * (i % 2 ? -0.16 : 0.12);
         oval(x, gy, s * r * 0.3, s * r * 0.14, turn, colour.cold);
@@ -282,7 +282,7 @@
       ctx.clip();
       patches.forEach(([a, b, s, hot], i) => {
         const size = s * r * (1 + 0.08 * Math.sin(clock * 0.9 + i * 1.7));
-        oval(sourceX + a * r, base + b * r, size, size * 0.78, a, hot ? "#ff8d70" : "#5a78dc");
+        oval(sourceX + a * r, base + b * r, size, size * 0.78, a, hot ? "#c98a70" : "#6f8ba3");
       });
       ctx.restore();
 
@@ -323,7 +323,7 @@
           const turn = Math.PI / 2 + amount * Math.PI / 4;
           const wave = still ? 1 : 0.4 + 0.6 * Math.abs(Math.sin(i * 0.33 - clock * 1.9));
           const len = size * (lit ? wave : 0.4);
-          ctx.strokeStyle = lit ? `rgb(${mix(26, 255, amount)},${mix(47, 85, amount)},${mix(176, 51, amount)})` : colour.rule;
+          ctx.strokeStyle = lit ? `rgb(${mix(29, 158, amount)},${mix(51, 61, amount)},${mix(84, 51, amount)})` : colour.rule;
           ctx.lineWidth = lit ? 3 : 2;
           ctx.beginPath();
           ctx.moveTo(x - Math.cos(turn) * len, y(x, side) - Math.sin(turn) * len);
