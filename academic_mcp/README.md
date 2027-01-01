@@ -1,16 +1,16 @@
 # Anto's private academic MCP
 
-This adds four narrow tools to the existing website: list selected publications, discover recent arXiv papers, preview one paper, and optionally stage a new paper in a draft pull request. The existing site sync/build pipeline remains responsible for site generation. Nothing merges or publishes automatically. This is a first phase, not an arbitrary shell or a full research workstation.
+This adds read-only tools to list selected papers, search arXiv and INSPIRE-HEP, preview DOI/author/journal metadata, check duplicate arXiv IDs, and preview INSPIRE citation counts. Optional staging tools can prepare new papers or update metadata, figures, and citations in a draft pull request. Staging is disabled in the initial deployment. The existing site sync/build pipeline remains responsible for site generation. Nothing merges or publishes automatically. See [OPERATIONS.md](OPERATIONS.md) for costs, testing, maintenance, troubleshooting, and complete removal.
 
 ## Architecture
 
-Claude Desktop or Codex → local stdio MCP bridge → AWS Lambda (authenticated via AWS IAM) → arXiv / GitHub → draft PR → human review → existing Amplify deployment.
+Claude Desktop or Codex → local stdio MCP bridge → AWS Lambda (authenticated via AWS IAM) → arXiv / INSPIRE-HEP / GitHub → draft PR → human review → existing Amplify deployment.
 
 The local bridge only transports requests; the Lambda performs all research requests. No public MCP endpoint or continuously running computer is required. An optional AgentCore Gateway tool schema is supplied for a future remotely hosted MCP endpoint.
 
-## Deploy (owner action, not performed by the setup PR)
+## Deploy
 
-1. Review this PR. Confirm Amplify production is connected to main and that staging branches do not auto-deploy undesired previews. Merge only when satisfied.
+1. Confirm Amplify production is connected to main and that staging branches do not auto-deploy undesired previews. Keep the setup PR separate from deployment approval.
 2. Install AWS CLI, AWS SAM CLI, and Python 3.12 on your Mac. Authenticate using your existing AWS IAM Identity Center or other authorized short-lived AWS credentials; never paste keys into chat or the repository.
 3. From this directory, deploy read-only first:
 
@@ -76,7 +76,7 @@ Restart Codex and inspect MCP server status. This local AWS-IAM bridge does not 
 - In GitHub settings create a fine-grained PAT limited to antolonappan/webpage with Actions: Read and write; do not give it Contents or Administration write. Use a short expiry. Store the raw token as a plaintext-format secret in AWS Secrets Manager (encrypted at rest; not a JSON object). Never put it in this public repo. Secrets Manager generally adds a monthly per-secret charge.
 - Redeploy with the exact secret ARN as the GitHubSecretArn parameter. The Lambda can read only that secret. For a customer-managed KMS key, grant scoped decrypt separately if necessary.
 - In the repo Actions settings, allow GitHub Actions to create pull requests. The workflow uses the repository's built-in token to create a branch and draft PR. If creation is disallowed, the pushed branch remains available for review.
-- Manually dispatch Academic MCP — draft publication with an approved new arXiv ID first. Verify the branch diff and the build. Review author identity, title, metadata, figures and reuse permissions. Mark the draft ready and merge only yourself. Do not enable auto-merge.
+- Manually dispatch Academic MCP — draft publication with an approved new arXiv ID first. The workflow also supports `update` for reviewed DOI, venue, date, or figure limit, and `refresh` for INSPIRE citations and figure regeneration. Verify the branch diff and the build. Review author identity, title, metadata, figures and reuse permissions. Mark the draft ready and merge only yourself. Do not enable auto-merge.
 - Ask Claude or Codex: "Find my recent papers missing from the site. Show them first, then stage only the one I approve."
 
 ## Optional remote AgentCore Gateway
@@ -85,7 +85,7 @@ In your AWS console create an AgentCore Gateway in the Lambda's region with auth
 
 ## Limits and validation
 
-Name matching is not unique identity verification; candidates are never automatically staged. Discovery searches recent arXiv papers under Lonappan and will miss some papers, non-arXiv publications and some alternate name spellings. The workflow only accepts new modern arXiv IDs; existing paper edits and arbitrary site changes are intentionally out of scope. The current site pipeline determines figure and metadata handling. Concurrent updates may cause a draft PR to need rebasing; inspect its diff. No external API calls or deployment were performed by the unit tests.
+Name matching is not unique identity verification; candidates are never automatically staged. Discovery searches recent arXiv and INSPIRE records under Lonappan and will miss some papers, non-arXiv publications and some alternate name spellings. The workflow accepts modern arXiv IDs and never allows arbitrary site changes. The current site pipeline determines figure handling. Concurrent updates may cause a draft PR to need rebasing; inspect its diff. Unit tests are offline and do not prove live service integration.
 
 ```sh
 python3 -m unittest discover -s tests -v

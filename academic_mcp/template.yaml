@@ -17,7 +17,6 @@ Resources:
       Runtime: python3.12
       MemorySize: 128
       Timeout: 60
-      ReservedConcurrentExecutions: 1
       Environment:
         Variables:
           GITHUB_SECRET_ARN: !Ref GitHubSecretArn

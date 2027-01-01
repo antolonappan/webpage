@@ -55,5 +55,78 @@
         "arxiv_id"
       ]
     }
+  },
+  {
+    "name": "check_duplicates",
+    "description": "Check whether an exact arXiv ID already appears in the website config.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "arxiv_id": {
+          "type": "string",
+          "description": "Unversioned modern arXiv ID"
+        }
+      },
+      "required": [
+        "arxiv_id"
+      ]
+    }
+  },
+  {
+    "name": "refresh_citations",
+    "description": "Preview current INSPIRE-HEP citations for one paper without changing the site.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "arxiv_id": {
+          "type": "string",
+          "description": "Unversioned modern arXiv ID"
+        }
+      },
+      "required": [
+        "arxiv_id"
+      ]
+    }
+  },
+  {
+    "name": "prepare_publication_update",
+    "description": "After user approval, dispatch a draft PR for publication metadata or refreshed citations and figures; never merges.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "arxiv_id": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "update",
+            "refresh"
+          ]
+        },
+        "doi": {
+          "type": "string"
+        },
+        "venue": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "figure_limit": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        }
+      },
+      "required": [
+        "arxiv_id",
+        "mode",
+        "doi",
+        "venue",
+        "date",
+        "figure_limit"
+      ]
+    }
   }
 ]

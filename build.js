@@ -350,7 +350,7 @@ const paperMarkup = papers.map((paper, index) => {
                             <div class="publication-meta">
                                 <span>${escapeHtml(paper.date || "Research")}</span>
                                 ${paper.venue ? `<span>${escapeHtml(paper.venue)}</span>` : ""}
-                                <span>arXiv:${escapeHtml(paper.arxivId)}</span>
+                                <span>arXiv:${escapeHtml(paper.arxivId)}</span>${Number.isInteger(paper.citationCount) && paper.citationCount >= 0 && paper.citationSource ? `<span><a href="${escapeAttribute(paper.citationSource)}" target="_blank" rel="noopener noreferrer">INSPIRE citations: ${paper.citationCount}</a></span>` : ""}
                                 ${index === 0 ? "<span>Latest</span>" : ""}
                             </div>
                             <h3><a href="${escapeAttribute(paper.arxivUrl)}" target="_blank" rel="noopener noreferrer">${renderLatexText(paper.title)}</a></h3>

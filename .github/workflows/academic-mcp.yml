@@ -6,6 +6,28 @@ on:
         description: Unversioned modern arXiv identifier
         required: true
         type: string
+      mode:
+        description: add, update, or refresh existing metadata and figures
+        required: false
+        default: add
+        type: choice
+        options: [add, update, refresh]
+      doi:
+        description: Optional reviewed DOI override
+        required: false
+        type: string
+      venue:
+        description: Optional reviewed journal or venue override
+        required: false
+        type: string
+      date:
+        description: Optional reviewed display date override
+        required: false
+        type: string
+      figure_limit:
+        description: Optional number of figures to sync (1 to 10)
+        required: false
+        type: string
 permissions:
   contents: write
   pull-requests: write
@@ -27,43 +49,55 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Validate and stage publication
-        id: stage
+      - name: Validate and stage publication config
         env:
           ARXIV_ID: ${{ inputs.arxiv_id }}
+          MODE: ${{ inputs.mode }}
+          DOI: ${{ inputs.doi }}
+          VENUE: ${{ inputs.venue }}
+          DATE: ${{ inputs.date }}
+          FIGURE_LIMIT: ${{ inputs.figure_limit }}
         run: |
-          set +e
           python3 academic_mcp/stage.py "$ARXIV_ID"
-          status=$?
-          set -e
-          if [ "$status" = 3 ]; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-          elif [ "$status" = 0 ]; then
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-          else
-            exit "$status"
-          fi
       - name: Build and validate
-        if: steps.stage.outputs.changed == 'true'
         run: |
           npm ci
           npm run sync:research
           npm run build
           npm run validate
+      - name: Save site preview for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: academic-site-preview-${{ github.run_id }}
+          retention-days: 7
+          path: |
+            index.html
+            research/
+            publications/
+            assets/
+      - name: Check changes
+        id: changes
+        run: |
+          if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard)" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Create review branch and draft PR
-        if: steps.stage.outputs.changed == 'true'
+        if: steps.changes.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           ARXIV_ID: ${{ inputs.arxiv_id }}
+          MODE: ${{ inputs.mode }}
         run: |
           branch="academic-mcp/paper-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           git switch -c "$branch"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Draft publication: arXiv $ARXIV_ID"
+          git commit -m "Draft $MODE publication: arXiv $ARXIV_ID"
           gh auth setup-git
           git push origin "$branch"
           gh pr create --draft --base main --head "$branch" \
-            --title "Add research paper: arXiv $ARXIV_ID" \
-            --body "Review author identity, title, metadata, selected figures and figure reuse permissions. This workflow never merges or publishes to main."
+            --title "Review $MODE publication: arXiv $ARXIV_ID" \
+            --body "Review author identity, DOI, journal metadata, INSPIRE citation data, selected figures and figure reuse permissions. This workflow never merges or publishes to main."

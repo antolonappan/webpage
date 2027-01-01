@@ -28,13 +28,29 @@ def find_new_publications(limit: int = 10) -> dict:
 
 @mcp.tool()
 def preview_publication(arxiv_id: str) -> dict:
-    """Validate an arXiv ID and preview title/authors without changing anything."""
+    """Preview arXiv and INSPIRE DOI, author, journal and citation metadata."""
     return call("preview_publication", arxiv_id=arxiv_id)
+
+@mcp.tool()
+def check_duplicates(arxiv_id: str) -> dict:
+    """Check whether an exact arXiv identifier already exists in the site config."""
+    return call("check_duplicates", arxiv_id=arxiv_id)
+
+@mcp.tool()
+def refresh_citations(arxiv_id: str) -> dict:
+    """Preview current INSPIRE-HEP citation counts; does not edit the website."""
+    return call("refresh_citations", arxiv_id=arxiv_id)
 
 @mcp.tool()
 def stage_publication(arxiv_id: str) -> dict:
     """Request a draft publication PR only after the user's approval; never merges."""
     return call("stage_publication", arxiv_id=arxiv_id)
+
+@mcp.tool()
+def prepare_publication_update(arxiv_id: str, mode: str = "update", doi: str = "", venue: str = "", date: str = "", figure_limit: int = 0) -> dict:
+    """After approval, draft metadata/figure edits; mode=refresh updates INSPIRE citations and paper figures."""
+    return call("prepare_publication_update", arxiv_id=arxiv_id, mode=mode, doi=doi,
+                venue=venue, date=date, figure_limit=figure_limit)
 
 if __name__ == "__main__":
     mcp.run(transport="stdio")

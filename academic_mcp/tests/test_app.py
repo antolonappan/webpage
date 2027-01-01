@@ -18,6 +18,7 @@ class Tests(unittest.TestCase):
                 app.paper_id(value)
     def test_author(self):
         self.assertTrue(app.is_author("Anto Idicherian Lonappan"))
+        self.assertTrue(app.is_author("A. I. Lonappan"))
         self.assertFalse(app.is_author("Other Lonappan"))
     @patch.object(app, "configured", return_value=[PAPER])
     @patch.object(app, "arxiv", return_value=[PAPER])
@@ -47,9 +48,36 @@ class Tests(unittest.TestCase):
             self.assertEqual(out["papers"][1]["doi"],"existing")
             self.assertFalse(stage.stage(p,PAPER["arxivId"]))
             self.assertEqual(out["profile"],{"x":1})
+    @patch.object(stage, "arxiv", return_value=[PAPER])
+    @patch.object(stage, "inspire", return_value={"citations": 17, "sourceUrl": "https://inspirehep.net/api/arxiv/2611.31235"})
+    def test_reviewed_update_and_refresh(self, *_):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d)/"config.json"
+            p.write_text(json.dumps({"papers": [{"arxivId": PAPER["arxivId"]}]}))
+            self.assertTrue(stage.stage(p, PAPER["arxivId"], "update", {"doi": "10.1234/test", "figureLimit": 2}))
+            self.assertTrue(stage.stage(p, PAPER["arxivId"], "refresh"))
+            paper = json.loads(p.read_text())["papers"][0]
+            self.assertEqual(paper["citationCount"], 17)
+            self.assertEqual(paper["figureLimit"], 2)
+            self.assertEqual(paper["doi"], "10.1234/test")
     @patch.object(app, "configured", return_value=[PAPER])
     @patch.object(app, "arxiv", return_value=[PAPER,{"arxivId":"2601.12345"}])
+    @patch.object(app, "request", return_value=b'{"hits":{"hits":[]}}')
     def test_discovery(self,*_):
         self.assertEqual(app.handle("find_new_publications",{"limit":10})["candidates"],[{"arxivId":"2601.12345"}])
+    @patch.object(app, "configured", return_value=[PAPER])
+    def test_exact_duplicate(self, _):
+        self.assertTrue(app.handle("check_duplicates", {"arxiv_id": PAPER["arxivId"]})["alreadyListed"])
+        self.assertFalse(app.handle("check_duplicates", {"arxiv_id": "2601.12345"})["alreadyListed"])
+    @patch.object(app, "request")
+    def test_inspire_metadata(self, fetch):
+        fetch.return_value = json.dumps({"id": PAPER["arxivId"], "metadata": {
+            "arxiv_eprints": [{"value": PAPER["arxivId"]}], "titles": [{"title": "Test"}],
+            "authors": [{"full_name": "Lonappan, Anto"}], "dois": [{"value": "10.1234/test"}],
+            "publication_info": [{"journal_title": "Phys.Rev.D", "year": 2026}],
+            "citation_count": 9}}).encode()
+        record = app.inspire(PAPER["arxivId"])
+        self.assertEqual(record["doi"], "10.1234/test")
+        self.assertEqual(record["citations"], 9)
 if __name__=="__main__":
     unittest.main()
