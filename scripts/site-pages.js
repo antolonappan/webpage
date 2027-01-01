@@ -312,7 +312,71 @@ ${contactBand}`;
         </section>
 ${contactBand}`;
 
-    return { home, publications, research, contact, tutorialIndex };
+    // ---- One tutorial: its contents page ----
+    const tutorialFiles = (tutorial) => `
+                    ${tutorial.notebook ? `<a class="button button-quiet" href="${escapeAttribute(tutorial.notebook)}" download>Notebook</a>` : ""}
+                    ${tutorial.pdf ? `<a class="button button-quiet" href="${escapeAttribute(tutorial.pdf)}">PDF</a>` : ""}`;
+
+    const tutorialHome = (tutorial) => `
+        <section class="page-head" aria-labelledby="page-title">
+            <div>
+                <p class="crumb"><a href="/tutorial/">Tutorials</a></p>
+                <h1 id="page-title">${escapeHtml(tutorial.title)}</h1>
+                <p>${escapeHtml(tutorial.summary)}</p>
+                <p class="head-actions">
+                    <a class="button" href="${escapeAttribute(tutorial.chapters[0].pathName)}">Start reading</a>${tutorialFiles(tutorial)}
+                </p>
+            </div>
+        </section>
+        <section class="stops" aria-labelledby="stops-title">
+            <h2 id="stops-title">Chapters</h2>
+            <ol>
+                ${tutorial.chapters.map((chapter) => `<li><a href="${escapeAttribute(chapter.pathName)}"><strong>${escapeHtml(chapterName(chapter))}</strong>${[chapterName(chapter), "Welcome"].includes(chapter.sectionTitle) ? "" : `<span>${renderLatexText(chapter.sectionTitle || "")}</span>`}</a></li>`).join("")}
+            </ol>
+        </section>
+        ${tutorial.image ? `<figure class="plate">${pictureMarkup({ src: tutorial.image.src, alt: tutorial.image.alt })}<figcaption>${escapeHtml(tutorial.image.caption)} Credit: ${link(tutorial.image.creditUrl, tutorial.image.credit)}</figcaption></figure>` : ""}`;
+
+    // ---- One chapter ----
+    const chapterPage = ({ tutorial, index, html }) => {
+        const { chapters } = tutorial;
+        const previous = chapters[index - 1];
+        const next = chapters[index + 1];
+        // The chapter's first heading becomes the page title. The rest get ids for the side list.
+        const contents = [];
+        const body = html.replace(/<h2[^>]*>[\s\S]*?<\/h2>/, "").replace(/<(h2|h3)>([\s\S]*?)<\/\1>/g, (_, tag, text) => {
+            const id = `part-${contents.length + 1}`;
+            contents.push({ id, text });
+            return `<${tag} id="${id}">${text}</${tag}>`;
+        });
+        return `
+        <section class="page-head chapter-head" aria-labelledby="page-title">
+            <div>
+                <p class="crumb"><a href="/tutorial/">Tutorials</a><a href="${escapeAttribute(tutorial.href)}">${escapeHtml(tutorial.title)}</a></p>
+                <h1 id="page-title">${renderLatexText(chapters[index].sectionTitle)}</h1>
+                <nav aria-label="Chapters">
+                    <ol class="track" style="--stops:${chapters.length}">
+                        ${chapters.map((chapter, i) => `<li${i < index ? " class=\"is-past\"" : ""}><a href="${escapeAttribute(chapter.pathName)}"${i === index ? " aria-current=\"page\"" : ""}>${escapeHtml(chapterName(chapter))}</a></li>`).join("")}
+                    </ol>
+                </nav>
+                <p class="stop-now">Stop ${index + 1} of ${chapters.length}: ${escapeHtml(chapterName(chapters[index]))}</p>
+            </div>
+        </section>
+        <section class="reader" aria-label="Chapter text">
+            ${contents.length ? `<details class="contents" data-contents open>
+                <summary>In this chapter</summary>
+                <ol>${contents.map((part) => `<li><a href="#${part.id}">${part.text}</a></li>`).join("")}</ol>
+            </details>` : ""}
+            <article class="tutorial-chapter" id="${escapeAttribute(chapters[index].slug || "chapter")}">
+${body}
+            </article>
+        </section>
+        <nav class="next-stop" aria-label="Previous and next chapter">
+            ${previous ? `<a href="${escapeAttribute(previous.pathName)}"><span>Previous stop</span><strong>${escapeHtml(chapterName(previous))}</strong></a>` : `<a href="${escapeAttribute(tutorial.href)}"><span>Back to</span><strong>All chapters</strong></a>`}
+            ${next ? `<a href="${escapeAttribute(next.pathName)}"><span>Next stop</span><strong>${escapeHtml(chapterName(next))}</strong></a>` : `<a href="${escapeAttribute(tutorial.notebook || tutorial.href)}"${tutorial.notebook ? " download" : ""}><span>End of the line</span><strong>Download the notebook</strong></a>`}
+        </nav>`;
+    };
+
+    return { home, publications, research, contact, tutorialIndex, tutorialHome, chapterPage };
 };
 
 module.exports = { createSitePages };

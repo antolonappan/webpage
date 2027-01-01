@@ -5,6 +5,13 @@
         "summary": "Build a compact CMB pipeline step by step, from the expanding universe to the temperature, polarization, lensing and tensor spectra.",
         "href": "/tutorial/cmb/",
         "notebook": "/assets/tutorials/cmb/files/cmb_tutorial.ipynb",
-        "pdf": "/assets/tutorials/cmb/files/cmb_tutorial.pdf"
+        "pdf": "/assets/tutorials/cmb/files/cmb_tutorial.pdf",
+        "image": {
+            "src": "assets/tutorials/cmb/figures/planck_sky.jpg",
+            "alt": "Planck cosmic microwave background temperature map",
+            "caption": "The temperature of the CMB across the whole sky, as mapped by Planck, shown here in muted colors.",
+            "credit": "ESA and the Planck Collaboration / U.S. Planck Data Center",
+            "creditUrl": "https://planck.ipac.caltech.edu/image/planck13-002a"
+        }
     }
 ]

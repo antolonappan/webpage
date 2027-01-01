@@ -427,6 +427,21 @@
     }));
   }
 
+  // ---- Chapter contents: closed on small screens, and marks the part being read ----
+  const contents = document.querySelector("[data-contents]");
+  if (contents) {
+    if (matchMedia("(max-width: 1000px)").matches) contents.open = false;
+    const links = [...contents.querySelectorAll("a")];
+    const parts = links.map((link) => document.getElementById(link.hash.slice(1)));
+    const mark = () => {
+      let now = -1;
+      parts.forEach((part, i) => { if (part.getBoundingClientRect().top < 140) now = i; });
+      links.forEach((link, i) => link.classList.toggle("is-now", i === now));
+    };
+    addEventListener("scroll", mark, { passive: true });
+    mark();
+  }
+
   // ---- Tutorial lines draw themselves the first time they are seen ----
   if (!still) {
     document.querySelectorAll("[data-track]").forEach((track) => {

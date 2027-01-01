@@ -693,58 +693,12 @@ const cmbChapterNavMarkup = cmbTutorialChapters.map((chapter) => `
                             <small>${escapeHtml(plainText(chapter.sectionTitle))}</small>
                         </a>`).join("");
 
-const cmbChapterPager = (chapter) => {
-    const previous = cmbTutorialChapters[chapter.index - 1];
-    const next = cmbTutorialChapters[chapter.index + 1];
-
-    return `
-                    <nav class="tutorial-pager" aria-label="CMB tutorial chapter navigation">
-                        ${previous ? `
-                        <a href="${escapeAttribute(previous.pathName)}">
-                            <span>Previous</span>
-                            <strong>${escapeHtml(previous.label)}</strong>
-                        </a>` : `
-                        <a href="${CMB_BASE_URL}">
-                            <span>Contents</span>
-                            <strong>CMB tutorial</strong>
-                        </a>`}
-                        ${next ? `
-                        <a href="${escapeAttribute(next.pathName)}">
-                            <span>Next</span>
-                            <strong>${escapeHtml(next.label)}</strong>
-                        </a>` : `
-                        <a href="${CMB_BASE_URL}">
-                            <span>Back to</span>
-                            <strong>Contents</strong>
-                        </a>`}
-                    </nav>`;
-};
-
-const cmbChapterContent = (chapter) => {
-    const rendered = tutorialRenderer.renderBlocks(chapter.source).html;
-    const isFinalChapter = chapter.index === cmbTutorialChapters.length - 1;
-
-    return `
-            <section class="content-section tutorial-reader-section tutorial-chapter-page" aria-label="${escapeAttribute(chapter.label)}">
-                <div class="tutorial-chapter-heading">
-                    <span>Tutorial / CMB / ${escapeHtml(chapter.label)}</span>
-                    <a href="${CMB_BASE_URL}">Contents</a>
-                </div>
-                <article class="tutorial-chapter" id="${escapeAttribute(chapter.slug)}">
-${rendered}
-${isFinalChapter ? cmbNotebookDownloadPanel : ""}
-                </article>
-                ${cmbChapterPager(chapter)}
-            </section>`;
-};
-
 const cmbChapterPages = cmbTutorialChapters.map((chapter) => ({
     output: chapter.output,
     pathName: chapter.pathName,
     activeKey: "tutorial",
     title: `${plainText(chapter.sectionTitle)} | CMB Tutorial | Anto Idicherian Lonappan`,
-    description: `${plainText(chapter.sectionTitle)} in the CMB tutorial by Anto Idicherian Lonappan, with copyable Python code and rendered equations.`,
-    content: cmbChapterContent(chapter)
+    description: `${plainText(chapter.sectionTitle)} in the CMB tutorial by Anto Idicherian Lonappan, with copyable Python code and rendered equations.`
 }));
 
 const tutorialIndexContent = `
@@ -820,6 +774,7 @@ const tutorials = require(path.join(rootDir, "data/tutorials/tutorials.json")).m
     ...tutorial,
     chapters: tutorial.slug === "cmb" ? cmbTutorialChapters : tutorial.chapters || []
 }));
+const cmbTutorial = tutorials.find((tutorial) => tutorial.slug === "cmb");
 
 const sitePages = createSitePages({
     papers,
@@ -883,9 +838,18 @@ const outputPages = [
         activeKey: "tutorial",
         title: "CMB Tutorial | Anto Idicherian Lonappan",
         description: "A CMB tutorial from first principles to power spectra, lensing, tensor modes, and CAMB validation with copyable Python code blocks.",
-        content: cmbTutorialContent
+        full: true,
+        content: sitePages.tutorialHome(cmbTutorial)
     },
-    ...cmbChapterPages,
+    ...cmbChapterPages.map((page, index) => ({
+        ...page,
+        full: true,
+        content: sitePages.chapterPage({
+            tutorial: cmbTutorial,
+            index,
+            html: tutorialRenderer.renderBlocks(cmbTutorialChapters[index].source).html
+        })
+    })),
     {
         output: "contact/index.html",
         pathName: "/contact/",
