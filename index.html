@@ -60,7 +60,7 @@
                     <p class="hero-role">Postdoctoral Research Fellow, University of California, San Diego</p>
                     <p class="typed" data-typed>I study the oldest light in the universe, looking for new physics in the way it is polarized.</p>
                     <p class="hero-actions">
-                        <a class="button" href="#papers">See my papers</a>
+                        <a class="button" href="#research-explorer">Explore my research</a>
                         <a class="button button-night" href="/assets/files/Anto.pdf">Read my CV</a>
                     </p>
                 </div>
@@ -95,6 +95,118 @@
                     <a href="https://arxiv.org/abs/2612.13768v1" target="_blank" rel="noopener noreferrer">How calibration changes the answer</a>
                 </li>
             </ol>
+        </section>
+
+
+        <section class="research-explorer" id="research-explorer" aria-labelledby="explorer-title">
+            <div class="explorer-intro">
+                <p class="explorer-kicker">A field guide to my research</p>
+                <h2 id="explorer-title">Searching for new physics in the oldest light</h2>
+                <p>Explore three challenges behind my work: separating cosmic rotation from calibration, removing lensing, and reading faint signals directly from sky maps. The illustrations are simulated and exaggerated to make the ideas visible.</p>
+            </div>
+            <div class="explorer-tabs" role="tablist" aria-label="Research stories">
+                <button type="button" role="tab" id="explorer-tab-calibration" aria-controls="explorer-panel-calibration" aria-selected="true" tabindex="0" data-explorer-tab="calibration"><span>01</span> Rotation or calibration?</button>
+                <button type="button" role="tab" id="explorer-tab-delensing" aria-controls="explorer-panel-delensing" aria-selected="false" tabindex="-1" data-explorer-tab="delensing"><span>02</span> Remove the blur</button>
+                <button type="button" role="tab" id="explorer-tab-maps" aria-controls="explorer-panel-maps" aria-selected="false" tabindex="-1" data-explorer-tab="maps"><span>03</span> Read the whole map</button>
+            </div>
+            <article class="explorer-panel" id="explorer-panel-calibration" role="tabpanel" aria-labelledby="explorer-tab-calibration" data-explorer-panel="calibration">
+                <div class="explorer-visual">
+                    <div class="explorer-sky" data-explorer-sky="calibration">
+                        <canvas aria-hidden="true"></canvas>
+                        <span class="sky-side sky-side-before">Reference</span>
+                        <span class="sky-side sky-side-after">Observed</span>
+                    </div>
+                    <div class="explorer-control">
+                        <label for="calibration-strength">Illustrative rotation</label>
+                        <input id="calibration-strength" type="range" min="0" max="100" value="55" data-explorer-strength="calibration">
+                        <output for="calibration-strength" data-explorer-value="calibration">55%</output>
+                    </div>
+                    <div class="explorer-choice" role="group" aria-label="Possible source of the rotation">
+                        <button type="button" data-rotation-source="sky" aria-pressed="true">Cosmic rotation</button>
+                        <button type="button" data-rotation-source="detector" aria-pressed="false">Detector offset</button>
+                    </div>
+                    <p class="explorer-caption" data-source-explanation>Changing the sky's polarization before measurement can rotate the pattern.</p>
+                </div>
+                <div class="explorer-story">
+                    <p class="explorer-kicker">Cosmic birefringence · Calibration</p>
+                    <h3>Is the universe rotating light, or is the instrument misaligned?</h3>
+                    <p>A real rotation of CMB polarization could point to new physics. A detector angle error can leave a similar signature. The two choices on the left deliberately produce the same picture: one observed map cannot tell them apart.</p>
+                    <p>I test relative angles between maps and compare independent calibration routes. The latest ACT–Planck analysis shows why calibration limits the present evidence for cosmic birefringence.</p>
+                    <p class="explorer-paper-links"><a href="/publications/#paper-2612-13768">The ACT–Planck result</a> <a href="/publications/#paper-2609-09149">The differential calibration test</a></p>
+                </div>
+            </article>
+            <article class="explorer-panel" id="explorer-panel-delensing" role="tabpanel" aria-labelledby="explorer-tab-delensing" data-explorer-panel="delensing" hidden>
+                <div class="explorer-visual">
+                    <div class="explorer-sky" data-explorer-sky="delensing">
+                        <canvas aria-hidden="true"></canvas>
+                        <span class="sky-side sky-side-before">Unbent</span>
+                        <span class="sky-side sky-side-after">Lensed</span>
+                    </div>
+                    <div class="explorer-control">
+                        <label for="lensing-strength">Illustrative lensing</label>
+                        <input id="lensing-strength" type="range" min="0" max="100" value="60" data-explorer-strength="delensing">
+                        <output for="lensing-strength" data-explorer-value="delensing">60%</output>
+                    </div>
+                    <p class="explorer-caption">Drag across the sky to move the exaggerated lens. Delensing estimates a distortion and removes it; this comparison shows the distortion being added.</p>
+                </div>
+                <div class="explorer-story">
+                    <p class="explorer-kicker">Delensing · Faint signals</p>
+                    <h3>Remove a cosmic blur to reveal weaker signals.</h3>
+                    <p>Gravity bends CMB light on its way to us, complicating the search for subtle polarization patterns. Delensing estimates that distortion so the remaining signal can be measured more precisely.</p>
+                    <p>In full-sky simulations, my solo-authored study found roughly 30% tighter constraints on an anisotropic birefringence amplitude after delensing. The study isolates this effect by leaving out foregrounds and instrument systematics.</p>
+                    <p class="explorer-paper-links"><a href="/publications/#paper-2503-04708">Read the delensing study</a></p>
+                </div>
+            </article>
+            <article class="explorer-panel" id="explorer-panel-maps" role="tabpanel" aria-labelledby="explorer-tab-maps" data-explorer-panel="maps" hidden>
+                <div class="explorer-visual">
+                    <div class="r-slices" data-r-slices role="group" aria-label="Four illustrative polarization maps with different input r values">
+                        <button type="button" class="r-slice" data-r="0" data-r-label="r = 0" aria-label="Scenario 1: simulated input r equals 0"><canvas aria-hidden="true"></canvas><span>01</span></button><button type="button" class="r-slice" data-r="0.003" data-r-label="r = 0.003" aria-label="Scenario 2: simulated input r equals 0.003"><canvas aria-hidden="true"></canvas><span>02</span></button><button type="button" class="r-slice" data-r="0.01" data-r-label="r = 0.01" aria-label="Scenario 3: simulated input r equals 0.01"><canvas aria-hidden="true"></canvas><span>03</span></button><button type="button" class="r-slice" data-r="0.03" data-r-label="r = 0.03" aria-label="Scenario 4: simulated input r equals 0.03"><canvas aria-hidden="true"></canvas><span>04</span></button>
+                    </div>
+                    <p class="r-readout" role="status" aria-live="polite" data-r-readout>Hover, focus, or tap a slice to reveal its input <i>r</i>. Swipe to see all four.</p>
+                    <p class="explorer-caption">The four synthetic maps share one sky pattern. A B-mode pattern is added at increasing illustrative strength. These are input scenarios, not measurements or outputs of the neural network.</p>
+                </div>
+                <div class="explorer-story">
+                    <p class="explorer-kicker">Map-level inference · Machine learning</p>
+                    <h3>Can a neural network read the whole sky map?</h3>
+                    <p>Instead of first compressing maps into power spectra, we test a spherical neural network that infers the primordial gravitational-wave parameter directly from multifrequency maps.</p>
+                    <p>On a matched simulated experiment it reduced error relative to a comparison likelihood. It did not generalize to one more complex dust model: testing where the method fails is essential before applying it to real observations.</p>
+                    <p class="explorer-paper-links"><a href="/publications/#paper-2611-24939">Read the map-level inference paper</a></p>
+                </div>
+            </article>
+        </section>
+
+        <section class="research-news" aria-labelledby="news-title">
+            <div class="section-head">
+                <h2 id="news-title">Research in the news</h2>
+            </div>
+            <p class="section-lead">Two reports on the work behind precise CMB polarization measurements.</p>
+            <div class="news-grid">
+                <article class="news-card">
+                    <p class="news-meta">UC San Diego Today <span aria-hidden="true">·</span> <time datetime="2026-09-24">September 24, 2026</time></p>
+                    <h3>Is the Universe Twisted? A New Check on a Possible Twist in the Universe’s Oldest Light</h3>
+                    <p>UC San Diego reports on a check of relative detector angles in eight Planck polarization maps, designed to make cosmic-birefringence claims more reliable.</p>
+                    <div class="news-links">
+                        <a href="https://today.ucsd.edu/story/new-check-on-possible-twist-in-the-universes-oldest-light" target="_blank" rel="noopener noreferrer">Read the report</a>
+                        <a href="/publications/#paper-2609-09149">Related paper</a>
+                    </div>
+                    <div class="news-featured">
+                        <h4>Featured in</h4>
+                        <ul><li><a class="is-dark" href="https://today.ucsd.edu/story/new-check-on-possible-twist-in-the-universes-oldest-light" aria-label="UC San Diego Today: Original university report" target="_blank" rel="noopener noreferrer"><img src="/assets/images/news/ucsd-today.svg" alt="" loading="lazy"><span class="news-brand-name">UC San Diego Today</span></a></li><li><a href="https://phys.org/news/2026-09-universe-oldest.html" aria-label="Phys.org: UC San Diego release" target="_blank" rel="noopener noreferrer"><img src="/assets/images/news/phys-org.png" alt="" loading="lazy"><span class="news-brand-name">Phys.org</span></a></li><li><a href="https://www.eurekalert.org/news-releases/1145432" aria-label="EurekAlert!: UC San Diego release" target="_blank" rel="noopener noreferrer"><img src="/assets/images/news/eurekalert.jpg" alt="" loading="lazy"><span class="news-brand-name">EurekAlert!</span></a></li></ul>
+                    </div>
+                </article><article class="news-card">
+                    <p class="news-meta">ScienceDaily / SISSA <span aria-hidden="true">·</span> <time datetime="2022-06-06">June 6, 2022</time></p>
+                    <h3>Cosmological Gravitational Waves: a new approach to reach back to the Big Bang</h3>
+                    <p>SISSA&#39;s report names Anto Lonappan&#39;s role in characterizing the POLARBEAR Large Patch data used in searches for primordial gravitational waves.</p>
+                    <div class="news-links">
+                        <a href="https://www.sciencedaily.com/releases/2022/06/220606111545.htm" target="_blank" rel="noopener noreferrer">Read the report</a>
+                        <a href="/publications/#paper-2203-02495">Related paper</a>
+                    </div>
+                    <div class="news-featured">
+                        <h4>Featured in</h4>
+                        <ul><li><a href="https://www.sissa.it/en/news/cosmological-gravitational-waves-new-approach-reach-back-big-bang" aria-label="SISSA: Original announcement" target="_blank" rel="noopener noreferrer"><img src="/assets/images/news/sissa.png" alt="" loading="lazy"><span class="news-brand-name">SISSA</span></a></li><li><a href="https://www.sciencedaily.com/releases/2022/06/220606111545.htm" aria-label="ScienceDaily: SISSA release" target="_blank" rel="noopener noreferrer"><img src="/assets/images/news/science-daily.png" alt="" loading="lazy"><span class="news-brand-name">ScienceDaily</span></a></li><li><a href="https://phys.org/news/2022-06-cosmological-gravitational-approach-big.html" aria-label="Phys.org: SISSA release" target="_blank" rel="noopener noreferrer"><img src="/assets/images/news/phys-org.png" alt="" loading="lazy"><span class="news-brand-name">Phys.org</span></a></li></ul>
+                    </div>
+                </article>
+            </div>
         </section>
 
         <section class="papers" id="papers" aria-labelledby="papers-title">

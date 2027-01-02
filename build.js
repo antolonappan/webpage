@@ -783,6 +783,7 @@ const sitePages = createSitePages({
     profile: config.profile,
     contacts,
     tutorials,
+    news: require(path.join(rootDir, "data/news.json")),
     escapeHtml,
     escapeAttribute,
     renderLatexText,

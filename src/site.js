@@ -97,13 +97,16 @@
   // and wraps the sky around it, like an Einstein ring.
   const fragment = `
     precision highp float;
-    uniform sampler2D sky; uniform vec2 drift, lens; uniform vec3 face; uniform float beta, dpr, cell;
+    uniform sampler2D sky; uniform vec2 drift, lens; uniform vec3 face;
+    uniform float beta, dpr, cell, lensPower, facePower, compare;
     vec2 bend(vec2 p){
       vec2 d = p - lens; float r2 = dot(d, d);
       vec2 f = p - face.xy; float s2 = max(dot(f, f), 1.), R2 = max(face.z * face.z, 1.);
-      return p - 66. * d / sqrt(r2 + 900.) * exp(-r2 / 30000.)
-               - f * (1.7 * R2 / s2) * exp(-s2 / (R2 * 5.)); }
-    vec3 at(vec2 p){ return (texture2D(sky, (bend(p) + drift) / 1640.).rgb - .5) * 6.07; }
+      return p - lensPower * 66. * d / sqrt(r2 + 900.) * exp(-r2 / 30000.)
+               - facePower * f * (1.7 * R2 / s2) * exp(-s2 / (R2 * 5.)); }
+    vec3 at(vec2 p){
+      vec2 sampleAt = mix(p, bend(p), step(compare, p.x));
+      return (texture2D(sky, (sampleAt + drift) / 1640.).rgb - .5) * 6.07; }
     vec3 ramp(float t){
       vec3 a = vec3(.16,.27,.42), b = vec3(.56,.67,.75), c = vec3(.96,.93,.85), d = vec3(.87,.69,.56), e = vec3(.62,.24,.20);
       return t < -.9 ? mix(a, b, clamp((t + 2.1) / 1.2, 0., 1.)) : t < 0. ? mix(b, c, (t + .9) / .9)
@@ -113,7 +116,7 @@
       vec3 col = ramp(at(p).r);
       vec2 mid = (floor(p / cell) + .5) * cell;
       vec2 qu = at(mid).gb;
-      float turn = .5 * atan(qu.y, qu.x + 1e-5) + beta;
+      float turn = .5 * atan(qu.y, qu.x + 1e-5) + beta * step(compare, mid.x);
       float len = cell * .46 * clamp(length(qu) / 1.6, .16, 1.);
       vec2 v = p - mid; float c = cos(turn), s = sin(turn);
       vec2 w = vec2(c * v.x + s * v.y, c * v.y - s * v.x);
@@ -122,6 +125,7 @@
       gl_FragColor = vec4(col, 1.);
     }`;
 
+  let skyPixels;
   const skyPainter = (canvas) => {
     const gl = canvas.getContext("webgl", { antialias: false, alpha: false });
     if (!gl) return null;
@@ -143,23 +147,27 @@
     gl.enableVertexAttribArray(a);
     gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 512, 512, 0, gl.RGBA, gl.UNSIGNED_BYTE, makeSky(512));
+    skyPixels ||= makeSky(512);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 512, 512, 0, gl.RGBA, gl.UNSIGNED_BYTE, skyPixels);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     const at = {};
-    ["drift", "lens", "face", "beta", "dpr", "cell"].forEach((name) => { at[name] = gl.getUniformLocation(program, name); });
-    return ({ w, h, lens, face, beta }) => {
+    ["drift", "lens", "face", "beta", "dpr", "cell", "lensPower", "facePower", "compare"].forEach((name) => { at[name] = gl.getUniformLocation(program, name); });
+    return ({ w, h, lens, face, beta, lensPower = 1, facePower = 1, compare = 0, drifting = true }) => {
       const dpr = ratio();
       if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
         canvas.width = Math.round(w * dpr);
         canvas.height = Math.round(h * dpr);
         gl.viewport(0, 0, canvas.width, canvas.height);
       }
-      gl.uniform2f(at.drift, clock * 6, clock * 2);
+      gl.uniform2f(at.drift, drifting ? clock * 6 : 0, drifting ? clock * 2 : 0);
       gl.uniform2f(at.lens, lens.x, h - lens.y);
       gl.uniform3f(at.face, face.x, h - face.y, face.r);
       gl.uniform1f(at.beta, beta);
       gl.uniform1f(at.dpr, dpr);
       gl.uniform1f(at.cell, w < 560 ? 21 : 25);
+      gl.uniform1f(at.lensPower, lensPower);
+      gl.uniform1f(at.facePower, facePower);
+      gl.uniform1f(at.compare, compare);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
   };
@@ -206,6 +214,162 @@
     view.addEventListener("pointerdown", follow);
     ["pointerleave", "pointercancel"].forEach((name) => view.addEventListener(name, () => { lens.held = false; }));
     addScene(view, drawSky);
+  }
+
+  // ---- Research stories: a split-screen visual model beside the paper trail ----
+  const explorer = document.querySelector(".research-explorer");
+  if (explorer) {
+    const tabs = [...explorer.querySelectorAll("[data-explorer-tab]")];
+    const panels = [...explorer.querySelectorAll("[data-explorer-panel]")];
+    const redraw = new Map();
+    explorer.querySelectorAll("[data-explorer-sky]").forEach((surface) => {
+      const effect = surface.dataset.explorerSky;
+      const canvas = surface.querySelector("canvas");
+      const slider = explorer.querySelector(`[data-explorer-strength="${effect}"]`);
+      const value = explorer.querySelector(`[data-explorer-value="${effect}"]`);
+      const paint = skyPainter(canvas);
+      const lens = { x: 0, y: 0 };
+      if (!paint) {
+        canvas.hidden = true;
+        slider.disabled = true;
+      }
+      const draw = () => {
+        const w = surface.clientWidth, h = surface.clientHeight;
+        if (!w || !paint) return;
+        const strength = Number(slider.value) / 100;
+        if (!lens.x) { lens.x = w * 0.76; lens.y = h * 0.52; }
+        paint({
+          w, h, lens,
+          face: { x: 0, y: 0, r: 1 },
+          beta: effect === "calibration" ? strength * 0.52 : 0,
+          lensPower: effect === "delensing" ? strength * 1.8 : 0,
+          facePower: 0,
+          compare: w / 2,
+          drifting: false
+        });
+      };
+      redraw.set(effect, draw);
+      slider.addEventListener("input", () => {
+        value.value = `${slider.value}%`;
+        draw();
+      });
+      if (effect === "delensing") {
+        surface.addEventListener("pointermove", (event) => {
+          const box = surface.getBoundingClientRect();
+          lens.x = event.clientX - box.left;
+          lens.y = event.clientY - box.top;
+          draw();
+        });
+      }
+      new ResizeObserver(draw).observe(surface);
+    });
+    const select = (tab, focus = false) => {
+      tabs.forEach((item) => {
+        const active = item === tab;
+        item.setAttribute("aria-selected", String(active));
+        item.tabIndex = active ? 0 : -1;
+      });
+      panels.forEach((panel) => { panel.hidden = panel.dataset.explorerPanel !== tab.dataset.explorerTab; });
+      redraw.get(tab.dataset.explorerTab)?.();
+      if (focus) tab.focus();
+    };
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => select(tab));
+      tab.addEventListener("keydown", (event) => {
+        const move = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+        if (!move) return;
+        event.preventDefault();
+        select(tabs[(index + move + tabs.length) % tabs.length], true);
+      });
+    });
+    const sourceButtons = [...explorer.querySelectorAll("[data-rotation-source]")];
+    const sourceExplanation = explorer.querySelector("[data-source-explanation]");
+    sourceButtons.forEach((button) => button.addEventListener("click", () => {
+      sourceButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+      sourceExplanation.textContent = button.dataset.rotationSource === "sky"
+        ? "Changing the sky's polarization before measurement can rotate the pattern."
+        : "A detector-angle offset can make the same pattern appear. The map alone cannot distinguish these causes.";
+    }));
+
+    // Each map shares the same temperature and E field. A shifted, spin-rotated
+    // copy of the E field supplies a synthetic B pattern, scaled as sqrt(r).
+    // This illustrates input scenarios; it is not the paper's inference model.
+    const rSlices = [...explorer.querySelectorAll(".r-slice")];
+    if (rSlices.length) {
+      skyPixels ||= makeSky(512);
+      const temperature = document.createElement("canvas");
+      temperature.width = temperature.height = 512;
+      const temperatureContext = temperature.getContext("2d");
+      const temperatureImage = temperatureContext.createImageData(512, 512);
+      const stops = [
+        [-2.1, [41, 69, 107]], [-0.9, [143, 171, 191]],
+        [0, [245, 237, 217]], [0.9, [222, 176, 143]], [2.1, [158, 61, 51]]
+      ];
+      for (let i = 0; i < 512 * 512; i += 1) {
+        const t = (skyPixels[i * 4] / 255 - 0.5) * 6.07;
+        const next = stops.findIndex(([stop]) => t < stop);
+        const high = next < 0 ? stops.length - 1 : Math.max(1, next);
+        const low = high - 1;
+        const amount = Math.max(0, Math.min(1, (t - stops[low][0]) / (stops[high][0] - stops[low][0])));
+        for (let channel = 0; channel < 3; channel += 1) {
+          temperatureImage.data[i * 4 + channel] = stops[low][1][channel] * (1 - amount) + stops[high][1][channel] * amount;
+        }
+        temperatureImage.data[i * 4 + 3] = 255;
+      }
+      temperatureContext.putImageData(temperatureImage, 0, 0);
+      const readout = explorer.querySelector("[data-r-readout]");
+      const initialReadout = readout.textContent;
+      rSlices.forEach((button, index) => {
+        const canvas = button.querySelector("canvas");
+        const ctx = canvas.getContext("2d");
+        const inputR = Number(button.dataset.r);
+        const draw = () => {
+          const w = button.clientWidth, h = button.clientHeight;
+          if (!w || !h) return;
+          const dpr = ratio();
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.drawImage(temperature, 0, 0, w, h);
+          ctx.beginPath();
+          for (let y = 18; y < h - 10; y += 22) {
+            for (let x = 13; x < w - 8; x += 22) {
+              const sx = Math.floor(x / w * 512), sy = Math.floor(y / h * 512);
+              const e = (sy * 512 + sx) * 4;
+              const b = (((sy + 83) % 512) * 512 + (sx + 137) % 512) * 4;
+              const weight = Math.sqrt(inputR / 0.03) * 0.8;
+              const q = (skyPixels[e + 1] - 127.5) - weight * (skyPixels[b + 2] - 127.5);
+              const u = (skyPixels[e + 2] - 127.5) + weight * (skyPixels[b + 1] - 127.5);
+              const turn = 0.5 * Math.atan2(u, q), dx = Math.cos(turn) * 7.5, dy = Math.sin(turn) * 7.5;
+              ctx.moveTo(x - dx, y - dy);
+              ctx.lineTo(x + dx, y + dy);
+            }
+          }
+          ctx.lineCap = "round";
+          ctx.strokeStyle = "rgba(255,255,255,.78)";
+          ctx.lineWidth = 3.8;
+          ctx.stroke();
+          ctx.strokeStyle = "#16202f";
+          ctx.lineWidth = 1.8;
+          ctx.stroke();
+        };
+        new ResizeObserver(draw).observe(button);
+        const reveal = () => {
+          rSlices.forEach((item) => item.classList.toggle("is-active", item === button));
+          readout.textContent = `Scenario ${index + 1}: simulated input r = ${button.dataset.r}. This is not an estimate from the map.`;
+        };
+        button.addEventListener("pointerenter", reveal);
+        button.addEventListener("focus", reveal);
+        button.addEventListener("click", reveal);
+        button.addEventListener("pointerleave", () => {
+          if (document.activeElement !== button) {
+            button.classList.remove("is-active");
+            readout.textContent = initialReadout;
+          }
+        });
+      });
+    }
+    select(tabs[0]);
   }
 
   // ---- Typewriter line. The full text keeps its space, so nothing moves while it types. ----

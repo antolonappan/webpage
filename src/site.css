@@ -95,6 +95,73 @@
 .journey-steps h3 { font-size: 1.2rem; }
 .journey-steps p { margin: 10px 0 12px; color: var(--body); font-size: 1rem; }
 
+/* Three research stories, with a deliberately illustrative split sky */
+.site main > .research-explorer { background: var(--cold-deep); color: #fff; }
+.explorer-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 56px; align-items: end; }
+.explorer-kicker { margin: 0 0 12px; color: var(--brass); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.explorer-intro .explorer-kicker { grid-column: 1 / -1; }
+.explorer-intro h2 { max-width: 24ch; font-style: italic; }
+.explorer-intro > p:last-child { max-width: 58ch; margin: 0 0 4px; color: #e5ddce; }
+.explorer-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(28px, 4vw, 52px); border-bottom: 2px solid var(--brass); }
+.explorer-tabs button { display: flex; align-items: center; gap: 13px; min-height: 64px; padding: 10px clamp(12px, 2vw, 26px); border: 0; background: transparent; color: #eee7d9; font: 600 1rem/1.3 var(--sans); text-align: left; cursor: pointer; }
+.explorer-tabs button span { color: var(--brass); font: italic 1.25rem var(--serif); }
+.explorer-tabs button:hover { background: #243b5a; }
+.explorer-tabs button[aria-selected="true"] { background: var(--paper-tone); color: var(--night); }
+.explorer-tabs button[aria-selected="true"] span { color: var(--hot); }
+.explorer-panel { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); background: var(--paper-tone); color: var(--night); }
+.explorer-panel[hidden] { display: none; }
+.explorer-visual { padding: clamp(18px, 3vw, 36px); background: var(--sky); }
+.explorer-sky { position: relative; height: clamp(250px, 29vw, 380px); background: var(--cold) url("../images/cmb.webp") center / cover; overflow: hidden; touch-action: pan-y; }
+.explorer-sky canvas { width: 100%; height: 100%; }
+.explorer-sky canvas[hidden] { display: none; }
+.explorer-sky::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 2px dashed rgba(255,255,255,.9); pointer-events: none; }
+.sky-side { position: absolute; bottom: 12px; padding: 4px 10px; background: rgba(20,36,61,.94); color: #fff; font-size: .8125rem; font-weight: 700; letter-spacing: .02em; pointer-events: none; }
+.sky-side-before { left: 12px; }
+.sky-side-after { right: 12px; }
+.explorer-control { display: grid; grid-template-columns: minmax(0, 1fr) minmax(100px, 1.4fr) auto; gap: 12px; align-items: center; margin-top: 20px; font-size: .9375rem; font-weight: 600; }
+.explorer-control input { width: 100%; accent-color: var(--hot); }
+.explorer-control output { min-width: 3ch; color: var(--hot); font-variant-numeric: tabular-nums; text-align: right; }
+.explorer-choice { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.explorer-choice button { min-height: 42px; padding: 6px 12px; border: 1px solid var(--cold); background: transparent; color: var(--cold); font: 600 .875rem/1.25 var(--sans); cursor: pointer; }
+.explorer-choice button[aria-pressed="true"], .explorer-choice button:hover { background: var(--cold); color: #fff; }
+.explorer-caption { margin: 14px 0 0; color: var(--body); font-size: .875rem; line-height: 1.5; }
+.explorer-story { display: flex; flex-direction: column; justify-content: center; padding: clamp(26px, 3.5vw, 52px); }
+.explorer-story .explorer-kicker { color: var(--hot); }
+.explorer-story h3 { max-width: 18ch; font: 500 clamp(1.65rem, 2.8vw, 2.5rem)/1.12 var(--serif); text-wrap: balance; }
+.explorer-story > p:not(.explorer-kicker) { max-width: 60ch; margin: 18px 0 0; color: var(--body); font-size: .975rem; }
+.explorer-story .explorer-paper-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 26px; }
+.explorer-paper-links a { color: var(--cold); font-size: .9375rem; font-weight: 700; text-underline-offset: 4px; }
+.r-slices { display: grid; grid-template-columns: repeat(4, minmax(128px, 1fr)); gap: 5px; overflow-x: auto; }
+.r-slice { position: relative; display: block; min-width: 128px; height: clamp(250px, 29vw, 380px); padding: 0; border: 3px solid transparent; background: var(--cold); cursor: pointer; }
+.r-slice canvas { display: block; width: 100%; height: 100%; }
+.r-slice span { position: absolute; left: 9px; top: 9px; padding: 2px 8px; background: var(--cold-deep); color: #fff; font: italic 1.1rem var(--serif); pointer-events: none; }
+.r-slice::after { content: attr(data-r-label); position: absolute; right: 8px; bottom: 8px; padding: 5px 9px; background: var(--cold-deep); color: #fff; font: 700 .875rem var(--sans); opacity: 0; pointer-events: none; }
+.r-slice:hover::after, .r-slice:focus-visible::after, .r-slice.is-active::after { opacity: 1; }
+.r-slice:hover, .r-slice.is-active { border-color: var(--hot); }
+.r-readout { min-height: 56px; margin: 12px 0 0; padding: 10px 14px; background: var(--paper-tone); color: var(--cold); font-size: .9375rem; font-weight: 650; }
+
+/* Reporting on the research */
+.research-news { background: var(--paper-tone); }
+.news-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 3vw, 40px); margin-top: 34px; }
+.news-card { display: flex; flex-direction: column; padding: clamp(24px, 3vw, 38px); border-top: 4px solid var(--hot); background: #fff; }
+.news-card .news-meta { margin: 0 0 20px; color: var(--hot); font-size: .8125rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.news-card .news-meta span { padding-inline: 6px; }
+.news-card h3 { max-width: 26ch; font: 500 clamp(1.45rem, 2.3vw, 2rem)/1.18 var(--serif); text-wrap: balance; }
+.news-card > p:not(.news-meta) { max-width: 55ch; margin: 16px 0 24px; color: var(--body); font-size: .975rem; }
+.news-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: auto; }
+.news-links a { color: var(--cold); font-size: .9375rem; font-weight: 700; text-underline-offset: 4px; }
+.news-featured { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--rule); }
+.news-featured h4 { margin: 0 0 12px; color: var(--body); font-size: .8125rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.news-featured ul { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.news-featured li { flex: 1 1 112px; max-width: 150px; }
+.news-featured a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; height: 84px; padding: 8px; border: 1px solid var(--rule); background: #fff; text-align: center; text-decoration: none; transition: border-color .2s ease, transform .2s ease; }
+.news-featured a:hover, .news-featured a:focus-visible { border-color: var(--cold); transform: translateY(-2px); }
+.news-featured img { display: block; max-width: 100%; max-height: 42px; object-fit: contain; }
+.news-featured .is-dark { background: var(--cold-deep); color: #fff; }
+.news-brand-name { color: var(--cold); font-size: .73rem; font-weight: 700; line-height: 1.1; }
+.is-dark .news-brand-name { color: #fff; }
+.news-wordmark { color: #17475e; font: 800 .96rem/1 var(--sans); letter-spacing: -.03em; }
+
 /* Map of papers */
 .papers { background: var(--sky); }
 .map { margin-top: 36px; }
@@ -307,6 +374,9 @@ button.lane-name[aria-pressed="true"] { background: var(--cold); color: #fff; }
   .contents a { border: 0; padding-left: 0; }
 }
 @media (max-width: 860px) {
+  .news-grid { grid-template-columns: minmax(0, 1fr); }
+  .explorer-intro, .explorer-panel { grid-template-columns: minmax(0, 1fr); }
+  .explorer-intro > p:last-child { margin-top: 18px; }
   .site-name, .journey-steps a, .about a, .stats-date a { display: inline-block; padding-block: 8px; }
   .site-header { position: static; flex-direction: column; align-items: stretch; gap: 0; padding-top: 12px; }
   .site-header nav { margin-inline: -11px; }
@@ -348,6 +418,12 @@ button.lane-name[aria-pressed="true"] { background: var(--cold); color: #fff; }
   .year h2 { position: static; }
 }
 @media (max-width: 560px) {
+  .explorer-tabs { display: flex; overflow-x: auto; }
+  .explorer-tabs button { flex: 0 0 190px; font-size: .875rem; }
+  .explorer-sky { height: 260px; }
+  .r-slice { height: 260px; }
+  .explorer-control { grid-template-columns: minmax(0, 1fr) auto; }
+  .explorer-control label { grid-column: 1 / -1; }
   /* The name above the menu already links home, so the other five fit on one row. */
   .site-header nav { justify-content: space-between; gap: 0; margin-inline: -6px; }
   .site-header nav a { padding-inline: 6px; font-size: clamp(0.8125rem, 3.8vw, 0.95rem); }

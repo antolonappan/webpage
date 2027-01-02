@@ -1,0 +1,61 @@
+[
+    {
+        "source": "UC San Diego Today",
+        "date": "September 24, 2026",
+        "dateISO": "2026-09-24",
+        "title": "Is the Universe Twisted? A New Check on a Possible Twist in the Universe’s Oldest Light",
+        "summary": "UC San Diego reports on a check of relative detector angles in eight Planck polarization maps, designed to make cosmic-birefringence claims more reliable.",
+        "url": "https://today.ucsd.edu/story/new-check-on-possible-twist-in-the-universes-oldest-light",
+        "paperId": "2609.09149",
+        "coverage": [
+            {
+                "source": "UC San Diego Today",
+                "context": "Original university report",
+                "logo": "/assets/images/news/ucsd-today.svg",
+                "dark": true,
+                "url": "https://today.ucsd.edu/story/new-check-on-possible-twist-in-the-universes-oldest-light"
+            },
+            {
+                "source": "Phys.org",
+                "context": "UC San Diego release",
+                "logo": "/assets/images/news/phys-org.png",
+                "url": "https://phys.org/news/2026-09-universe-oldest.html"
+            },
+            {
+                "source": "EurekAlert!",
+                "context": "UC San Diego release",
+                "logo": "/assets/images/news/eurekalert.jpg",
+                "url": "https://www.eurekalert.org/news-releases/1145432"
+            }
+        ]
+    },
+    {
+        "source": "ScienceDaily / SISSA",
+        "date": "June 6, 2022",
+        "dateISO": "2022-06-06",
+        "title": "Cosmological Gravitational Waves: a new approach to reach back to the Big Bang",
+        "summary": "SISSA's report names Anto Lonappan's role in characterizing the POLARBEAR Large Patch data used in searches for primordial gravitational waves.",
+        "url": "https://www.sciencedaily.com/releases/2022/06/220606111545.htm",
+        "paperId": "2203.02495",
+        "coverage": [
+            {
+                "source": "SISSA",
+                "context": "Original announcement",
+                "logo": "/assets/images/news/sissa.png",
+                "url": "https://www.sissa.it/en/news/cosmological-gravitational-waves-new-approach-reach-back-big-bang"
+            },
+            {
+                "source": "ScienceDaily",
+                "context": "SISSA release",
+                "logo": "/assets/images/news/science-daily.png",
+                "url": "https://www.sciencedaily.com/releases/2022/06/220606111545.htm"
+            },
+            {
+                "source": "Phys.org",
+                "context": "SISSA release",
+                "logo": "/assets/images/news/phys-org.png",
+                "url": "https://phys.org/news/2022-06-cosmological-gravitational-approach-big.html"
+            }
+        ]
+    }
+]

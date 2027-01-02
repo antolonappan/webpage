@@ -25,7 +25,7 @@ const shortAuthors = (authors) => (authors.length <= 6 ? authors : [...authors.s
 
 const firstSentences = (text) => `${text.split(". ").slice(0, 2).join(". ").replace(/\.$/, "").replace(/--/g, "–")}.`;
 
-const createSitePages = ({ papers, about, person, profile, contacts, tutorials, escapeHtml, escapeAttribute, renderLatexText, plainText, pictureMarkup, iconSvg, codeMarkup, figureMarkup, paperId, paperSearchText }) => {
+const createSitePages = ({ papers, about, person, profile, contacts, tutorials, news, escapeHtml, escapeAttribute, renderLatexText, plainText, pictureMarkup, iconSvg, codeMarkup, figureMarkup, paperId, paperSearchText }) => {
     const ext = "target=\"_blank\" rel=\"noopener noreferrer\"";
     const link = (href, label, className = "") => (href ? `<a${className ? ` class="${className}"` : ""} href="${escapeAttribute(href)}" ${ext}>${escapeHtml(label)}</a>` : "");
     const byId = new Map(papers.map((paper) => [paper.arxivId, paper]));
@@ -183,6 +183,86 @@ ${contactBand}`;
         </section>
 ${contactBand}`;
 
+    const storyLink = (id, label) => byId.has(id)
+        ? `<a href="/publications/#${escapeAttribute(paperId(id))}">${escapeHtml(label)}</a>` : "";
+    const researchExplorer = `
+        <section class="research-explorer" id="research-explorer" aria-labelledby="explorer-title">
+            <div class="explorer-intro">
+                <p class="explorer-kicker">A field guide to my research</p>
+                <h2 id="explorer-title">Searching for new physics in the oldest light</h2>
+                <p>Explore three challenges behind my work: separating cosmic rotation from calibration, removing lensing, and reading faint signals directly from sky maps. The illustrations are simulated and exaggerated to make the ideas visible.</p>
+            </div>
+            <div class="explorer-tabs" role="tablist" aria-label="Research stories">
+                <button type="button" role="tab" id="explorer-tab-calibration" aria-controls="explorer-panel-calibration" aria-selected="true" tabindex="0" data-explorer-tab="calibration"><span>01</span> Rotation or calibration?</button>
+                <button type="button" role="tab" id="explorer-tab-delensing" aria-controls="explorer-panel-delensing" aria-selected="false" tabindex="-1" data-explorer-tab="delensing"><span>02</span> Remove the blur</button>
+                <button type="button" role="tab" id="explorer-tab-maps" aria-controls="explorer-panel-maps" aria-selected="false" tabindex="-1" data-explorer-tab="maps"><span>03</span> Read the whole map</button>
+            </div>
+            <article class="explorer-panel" id="explorer-panel-calibration" role="tabpanel" aria-labelledby="explorer-tab-calibration" data-explorer-panel="calibration">
+                <div class="explorer-visual">
+                    <div class="explorer-sky" data-explorer-sky="calibration">
+                        <canvas aria-hidden="true"></canvas>
+                        <span class="sky-side sky-side-before">Reference</span>
+                        <span class="sky-side sky-side-after">Observed</span>
+                    </div>
+                    <div class="explorer-control">
+                        <label for="calibration-strength">Illustrative rotation</label>
+                        <input id="calibration-strength" type="range" min="0" max="100" value="55" data-explorer-strength="calibration">
+                        <output for="calibration-strength" data-explorer-value="calibration">55%</output>
+                    </div>
+                    <div class="explorer-choice" role="group" aria-label="Possible source of the rotation">
+                        <button type="button" data-rotation-source="sky" aria-pressed="true">Cosmic rotation</button>
+                        <button type="button" data-rotation-source="detector" aria-pressed="false">Detector offset</button>
+                    </div>
+                    <p class="explorer-caption" data-source-explanation>Changing the sky's polarization before measurement can rotate the pattern.</p>
+                </div>
+                <div class="explorer-story">
+                    <p class="explorer-kicker">Cosmic birefringence · Calibration</p>
+                    <h3>Is the universe rotating light, or is the instrument misaligned?</h3>
+                    <p>A real rotation of CMB polarization could point to new physics. A detector angle error can leave a similar signature. The two choices on the left deliberately produce the same picture: one observed map cannot tell them apart.</p>
+                    <p>I test relative angles between maps and compare independent calibration routes. The latest ACT–Planck analysis shows why calibration limits the present evidence for cosmic birefringence.</p>
+                    <p class="explorer-paper-links">${storyLink("2612.13768", "The ACT–Planck result")} ${storyLink("2609.09149", "The differential calibration test")}</p>
+                </div>
+            </article>
+            <article class="explorer-panel" id="explorer-panel-delensing" role="tabpanel" aria-labelledby="explorer-tab-delensing" data-explorer-panel="delensing" hidden>
+                <div class="explorer-visual">
+                    <div class="explorer-sky" data-explorer-sky="delensing">
+                        <canvas aria-hidden="true"></canvas>
+                        <span class="sky-side sky-side-before">Unbent</span>
+                        <span class="sky-side sky-side-after">Lensed</span>
+                    </div>
+                    <div class="explorer-control">
+                        <label for="lensing-strength">Illustrative lensing</label>
+                        <input id="lensing-strength" type="range" min="0" max="100" value="60" data-explorer-strength="delensing">
+                        <output for="lensing-strength" data-explorer-value="delensing">60%</output>
+                    </div>
+                    <p class="explorer-caption">Drag across the sky to move the exaggerated lens. Delensing estimates a distortion and removes it; this comparison shows the distortion being added.</p>
+                </div>
+                <div class="explorer-story">
+                    <p class="explorer-kicker">Delensing · Faint signals</p>
+                    <h3>Remove a cosmic blur to reveal weaker signals.</h3>
+                    <p>Gravity bends CMB light on its way to us, complicating the search for subtle polarization patterns. Delensing estimates that distortion so the remaining signal can be measured more precisely.</p>
+                    <p>In full-sky simulations, my solo-authored study found roughly 30% tighter constraints on an anisotropic birefringence amplitude after delensing. The study isolates this effect by leaving out foregrounds and instrument systematics.</p>
+                    <p class="explorer-paper-links">${storyLink("2503.04708", "Read the delensing study")}</p>
+                </div>
+            </article>
+            <article class="explorer-panel" id="explorer-panel-maps" role="tabpanel" aria-labelledby="explorer-tab-maps" data-explorer-panel="maps" hidden>
+                <div class="explorer-visual">
+                    <div class="r-slices" data-r-slices role="group" aria-label="Four illustrative polarization maps with different input r values">
+                        ${["0", "0.003", "0.01", "0.03"].map((r, index) => `<button type="button" class="r-slice" data-r="${r}" data-r-label="r = ${r}" aria-label="Scenario ${index + 1}: simulated input r equals ${r}"><canvas aria-hidden="true"></canvas><span>0${index + 1}</span></button>`).join("")}
+                    </div>
+                    <p class="r-readout" role="status" aria-live="polite" data-r-readout>Hover, focus, or tap a slice to reveal its input <i>r</i>. Swipe to see all four.</p>
+                    <p class="explorer-caption">The four synthetic maps share one sky pattern. A B-mode pattern is added at increasing illustrative strength. These are input scenarios, not measurements or outputs of the neural network.</p>
+                </div>
+                <div class="explorer-story">
+                    <p class="explorer-kicker">Map-level inference · Machine learning</p>
+                    <h3>Can a neural network read the whole sky map?</h3>
+                    <p>Instead of first compressing maps into power spectra, we test a spherical neural network that infers the primordial gravitational-wave parameter directly from multifrequency maps.</p>
+                    <p>On a matched simulated experiment it reduced error relative to a comparison likelihood. It did not generalize to one more complex dust model: testing where the method fails is essential before applying it to real observations.</p>
+                    <p class="explorer-paper-links">${storyLink("2611.24939", "Read the map-level inference paper")}</p>
+                </div>
+            </article>
+        </section>`;
+
     const home = `
         <section class="hero" aria-labelledby="page-title">
             <div class="sky-view" data-sky>
@@ -195,7 +275,7 @@ ${contactBand}`;
                     <p class="hero-role">${escapeHtml(person.role)}</p>
                     <p class="typed" data-typed>I study the oldest light in the universe, looking for new physics in the way it is polarized.</p>
                     <p class="hero-actions">
-                        <a class="button" href="#papers">See my papers</a>
+                        <a class="button" href="#research-explorer">Explore my research</a>
                         <a class="button button-night" href="/assets/files/Anto.pdf">Read my CV</a>
                     </p>
                 </div>
@@ -218,6 +298,30 @@ ${contactBand}`;
                     ${step.link}
                 </li>`).join("")}
             </ol>
+        </section>
+
+${researchExplorer}
+
+        <section class="research-news" aria-labelledby="news-title">
+            <div class="section-head">
+                <h2 id="news-title">Research in the news</h2>
+            </div>
+            <p class="section-lead">Two reports on the work behind precise CMB polarization measurements.</p>
+            <div class="news-grid">
+                ${news.map((item) => `<article class="news-card">
+                    <p class="news-meta">${escapeHtml(item.source)} <span aria-hidden="true">·</span> <time datetime="${escapeAttribute(item.dateISO)}">${escapeHtml(item.date)}</time></p>
+                    <h3>${escapeHtml(item.title)}</h3>
+                    <p>${escapeHtml(item.summary)}</p>
+                    <div class="news-links">
+                        ${link(item.url, "Read the report")}
+                        ${storyLink(item.paperId, "Related paper")}
+                    </div>
+                    ${item.coverage?.length ? `<div class="news-featured">
+                        <h4>Featured in</h4>
+                        <ul>${item.coverage.map((outlet) => `<li><a${outlet.dark ? ' class="is-dark"' : ""} href="${escapeAttribute(outlet.url)}" aria-label="${escapeAttribute(`${outlet.source}: ${outlet.context}`)}" ${ext}>${outlet.logo ? `<img src="${escapeAttribute(outlet.logo)}" alt="" loading="lazy"><span class="news-brand-name">${escapeHtml(outlet.source)}</span>` : `<span class="news-wordmark">${escapeHtml(outlet.source)}</span>`}</a></li>`).join("")}</ul>
+                    </div>` : ""}
+                </article>`).join("")}
+            </div>
         </section>
 
         <section class="papers" id="papers" aria-labelledby="papers-title">
